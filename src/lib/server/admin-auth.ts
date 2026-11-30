@@ -1,9 +1,10 @@
 // FILE: src/lib/server/admin-auth.ts
 //
-// The owner's endpoints under /api/admin (friend codes, support requests) are
-// called only by the owner's dashboard at pstepanov.dev, server to server,
-// with `Authorization: Bearer <ADMIN_SECRET>`. The dashboard keeps its copy as
-// CADENCE_ADMIN_SECRET and adds its own sign-in and second factor in front.
+// The owner's endpoints under /api/admin (friend codes, support requests,
+// accounts, invites) are called only by the owner's dashboard at
+// pstepanov.dev, server to server, with `Authorization: Bearer <ADMIN_SECRET>`.
+// The dashboard keeps its copy as CADENCE_ADMIN_SECRET and adds its own
+// sign-in and second factor in front.
 // Unset, or shorter than 32 characters, means every call is refused.
 import { createHash, timingSafeEqual } from "node:crypto";
 

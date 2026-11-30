@@ -117,4 +117,8 @@ export const LIMITS = {
   redeemIpHour: { name: "redeem-ip-hour", limit: 30, windowSeconds: 3600 },
   /** The owner emailing friend codes from the dashboard: generous, but a leaked secret cannot turn Cadence into a mailer. */
   codeEmailHour: { name: "code-email-hour", limit: 50, windowSeconds: 3600 },
+  /** The owner's account invites from the dashboard: fifty real sends an hour, like codes. */
+  inviteEmailHour: { name: "invite-email-hour", limit: 50, windowSeconds: 3600 },
+  /** The /welcome page looking up and accepting invites, per address. */
+  inviteIpHour: { name: "invite-ip-hour", limit: 30, windowSeconds: 3600 },
 } as const satisfies Record<string, RateLimitRule>;

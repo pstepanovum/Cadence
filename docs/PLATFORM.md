@@ -290,6 +290,7 @@ reads.
 | `oauthClients`, `oauthCodes`, `oauthTokens`, `oauthGrants` | MCP | as the portfolio's `lib/oauth`; tokens as SHA-256 digests | per MCP call |
 | `rateLimits/{key}` | server | fixed-window counters with `expireAt` (TTL) | per limited call |
 | `friendCodes/{sha256}` | server | a friend code: label, `durationDays`, `maxRedemptions`, `redemptions`, redeem-by `expiresAt`, `disabled`; `redemptions/{uid}` beneath it (uid, email, when, grant end, `revokedAt?`; deleted with the account) | per redemption |
+| `appInvites/{id}` | server | an account the owner set up for someone: `app` ("cadence"), email, name, uid, language, inviter, `tokenHash` (SHA-256 of the link's token), status (pending, accepted, revoked; expired is computed), created, `expiresAt` (14 days), sent at and count, accepted at and method, revoked at | per invite |
 | `supportRequests/{id}` | server | a contact-form message: email, name, topic, message, platform, user agent, `uid?`, `status` (open, answered, closed), `replies[]`; deleted with the account when it has a uid | per message |
 | `deletions/{uid}` | server | account deletion steps done, retried by the daily job; no address once finished | on deletion |
 
@@ -360,7 +361,20 @@ writer's uid attached, kept in `supportRequests` and queued as
 dashboard calls `GET`/`POST`/`PATCH /api/admin/codes` (the contract every
 app it manages shares: list, create, disable or enable, revoke) and
 `GET`/`PATCH`/`POST /api/admin/support` (list by status, set status, reply
-by email as `support-reply`), all with `Authorization: Bearer <ADMIN_SECRET>`. `PUT /api/devices`
+by email as `support-reply`) and `GET`/`POST /api/admin/invites` plus
+`POST /api/admin/invites/revoke` (app invites, below), all with `Authorization: Bearer <ADMIN_SECRET>`.
+App invites follow the shared contract in the portfolio repo's
+`docs/app-invites.md`: the owner names an address, Cadence makes a
+placeholder account (no password, no provider, unverified; 409
+`account_exists` when the address already has a way in) and emails
+`app-invite` in one of ten languages with a single-use 14-day link to
+`/welcome?invite=`, fifty real sends an hour. `/welcome` reads
+`GET /api/invites/lookup` and finishes with `POST /api/invites/accept`
+(a password, or a Google ID token for the same verified address), thirty
+tries an hour per IP. The profile document is made only at acceptance, in
+the shape a first sign-in makes, so the person lands in normal onboarding
+and an unaccepted invite gets no lifecycle mail. Revoking a pending invite
+deletes a placeholder that never signed in. `PUT /api/devices`
 `{installId, expoPushToken, platform, timeZone}` and `DELETE /api/devices?installId=`
 keep a phone's push token (free and Plus); `POST /api/jobs/push` (job secret,
 `{uids, title, body, url}`) is the stub future campaigns send through
@@ -1052,6 +1066,7 @@ commands.
 | MCP | same run (`tests/server/emulator/mcp.test.ts`) | no token: 401 with `WWW-Authenticate` and `resource_metadata`; wrong audience: 401; GET and DELETE: 405 after auth; read-only scope cannot call write tools; free account gets the Plus error on Plus tools; every tool's output matches section 8; the 31st call in an hour on free is rate limited |
 | Firestore rules | `firebase emulators:exec --only firestore --project demo-cadence "node --test tests/rules/firestore.test.ts"` (`@firebase/rules-unit-testing`) | every read and write from an unauthenticated and an authenticated client is denied, on every collection in section 5 |
 | Support and friend codes | same run (`tests/server/emulator/support-and-codes.test.ts`); pure rules in `pnpm test` (`tests/server/support-and-codes.test.ts`) | the form stores a request and queues one `support-request` with the writer as reply-to; the honeypot stores nothing; the sixth message in an hour from one IP is 429; admin routes refuse without `ADMIN_SECRET`; a reply queues `support-reply` and marks it answered; codes follow the dashboard contract (201, 409, 415, no lifetime codes, revoke); redeeming writes `plusSources.code` for the code's days and Plus ends with it; a subscription is never touched; ten tries an hour |
+| App invites | same run (`tests/server/emulator/invites.test.ts`); pure rules, copy and the email in all ten languages in `pnpm test` (`tests/server/invites.test.ts`) | a placeholder account and one pending invite with only the token's hash; a second invite reuses it and the old link stops working; 409 for an address with a way in; lookup; password and Google acceptance, once; revoke deletes an untouched placeholder and keeps an accepted account; expiry; a failed email keeps the account and invite (502); the send limit is 429 with Retry-After |
 | Python engines | `python3 -m py_compile src/backend/ai-engine/main.py src/backend/coach-engine/main.py` and `cd src/backend/ai-engine && python3 -m pytest` (`pip install -r requirements.test.txt` once) | compile; size, duration and MIME limits refuse bad audio (`audio_limits.py`, the same rules as `engines/audio.ts`) |
 
 ### Web

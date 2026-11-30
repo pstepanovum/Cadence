@@ -8,6 +8,7 @@ import * as account from "./account";
 import * as billing from "./billing";
 import * as codes from "./codes";
 import * as engagement from "./engagement";
+import * as invites from "./invites";
 import * as lifecycle from "./lifecycle";
 import * as security from "./security";
 import * as support from "./support";
@@ -33,6 +34,7 @@ export interface TemplateProps {
   "plan-changed": billing.PlanChangedProps;
   "refund-issued": billing.RefundIssuedProps;
   "code-gift": codes.CodeGiftProps;
+  "app-invite": invites.AppInviteProps;
   "mcp-authorized": security.McpAuthorizedProps;
   "device-paired": security.DevicePairedProps;
   "suspicious-activity": security.SuspiciousActivityProps;
@@ -90,6 +92,7 @@ export const TEMPLATES: { [Id in TemplateId]: TemplateEntry<Id> } = {
   "plan-changed": { id: "plan-changed", name: "Plan changed", group: "billing", category: "transactional", render: billing.renderPlanChanged, fixture: { fromProductId: "dev.pstepanov.cadence.plus.monthly", toProductId: "dev.pstepanov.cadence.plus.yearly", effectiveAt: T0, store: "web" } },
   "refund-issued": { id: "refund-issued", name: "Refund issued", group: "billing", category: "transactional", render: billing.renderRefundIssued, fixture: { amountMinor: 1499, currency: "usd", refundedAt: T0 } },
   "code-gift": { id: "code-gift", name: "Friend code (sent from the dashboard)", group: "billing", category: "transactional", render: codes.renderCodeGift, fixture: { code: "CADENCE-7KQ2-XH9D", durationDays: 90, expiresAt: Date.UTC(2026, 11, 31, 23, 59, 59), name: "Maria Lopez" } },
+  "app-invite": { id: "app-invite", name: "Account invite (sent from the dashboard)", group: "account", category: "transactional", render: invites.renderAppInvite, fixture: { email: "maria@example.com", name: "Maria Lopez", inviter: "Pavel", language: "en", url: "https://cadence.pstepanov.dev/welcome?invite=PREVIEW" } },
   "mcp-authorized": { id: "mcp-authorized", name: "Connector authorized", group: "security", category: "transactional", render: security.renderMcpAuthorized, fixture: { clientName: "Study Notes", destination: "notes.example.com", scopes: ["cadence:read", "cadence:write"], at: T0 } },
   "device-paired": { id: "device-paired", name: "Device added", group: "security", category: "transactional", render: security.renderDevicePaired, fixture: { device: "iPhone", platform: "iOS", at: T0 } },
   "suspicious-activity": { id: "suspicious-activity", name: "Suspicious activity", group: "security", category: "transactional", render: security.renderSuspiciousActivity, fixture: { summary: "12 failed sign-ins in an hour", at: T0 } },

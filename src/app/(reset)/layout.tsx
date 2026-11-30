@@ -1,8 +1,8 @@
 // FILE: src/app/(reset)/layout.tsx
 //
-// The password reset page, opened from Cadence's reset email: one plain white
-// column (near-black in dark mode), no explainer panel, so the page reads like
-// the email that led to it. Same URL as before, /reset-password.
+// The pages opened from Cadence's own emails, /reset-password and /welcome
+// (an invite): one plain white column (near-black in dark mode), no explainer
+// panel, so the page reads like the email that led to it.
 import type { ReactNode } from "react";
 
 export default function ResetLayout({ children }: { children: ReactNode }) {

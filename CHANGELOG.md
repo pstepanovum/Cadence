@@ -44,6 +44,9 @@ them into the release. See [docs/RELEASING.md](docs/RELEASING.md).
 
 - `GET /api/version` reports the latest web, desktop and iOS versions and the
   minimum supported ones.
+- Account invites from the owner's dashboard: Cadence sets up the account and
+  emails a link, in one of ten languages, to `/welcome`, where the person sets
+  a password or continues with Google and then lands in onboarding.
 
 ### Changed
 

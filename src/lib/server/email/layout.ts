@@ -266,11 +266,12 @@ export function divider(options: { spaceBefore?: number; spaceAfter?: number } =
  * modes, as a table cell with a fill so it shows even with CSS stripped.
  * Inline on a wide screen, the full width of the column on a phone.
  */
-export function button(label: string, href: string, options: { spaceBefore?: number; spaceAfter?: number } = {}): string {
+export function button(label: string, href: string, options: { spaceBefore?: number; spaceAfter?: number; rtl?: boolean } = {}): string {
   const url = escapeHtml(safeUrl(href));
+  const arrow = options.rtl ? "&larr;" : "&rarr;";
   return `<table role="presentation" class="c-btn-table" cellpadding="0" cellspacing="0" border="0" style="margin:${options.spaceBefore ?? 8}px 0 ${options.spaceAfter ?? 8}px;">
 <tr><td class="c-btn" align="center" bgcolor="${L.button}" style="background-color:${L.button};border-radius:12px;mso-padding-alt:18px 32px;">
-<a class="c-btn-text" href="${url}" target="_blank" style="display:inline-block;padding:18px 32px;font-family:${FONT_STACK};font-size:17px;line-height:20px;font-weight:700;color:${L.onButton};text-decoration:none;border-radius:12px;">${escapeHtml(label)}&nbsp;&rarr;</a>
+<a class="c-btn-text" href="${url}" target="_blank" style="display:inline-block;padding:18px 32px;font-family:${FONT_STACK};font-size:17px;line-height:20px;font-weight:700;color:${L.onButton};text-decoration:none;border-radius:12px;">${escapeHtml(label)}&nbsp;${arrow}</a>
 </td></tr></table>`;
 }
 
@@ -399,10 +400,10 @@ export function codeBlock(code: string, caption: string): string {
 </td></tr></table>`;
 }
 
-/** The raw link under a button, for clients that do not render the button. */
-export function linkFallback(href: string): string {
+/** The raw link under a button, for clients that do not render the button. `label` replaces the English line in a translated email. */
+export function linkFallback(href: string, label = "If the button doesn't work, paste this link into your browser:"): string {
   const url = escapeHtml(safeUrl(href));
-  return `<p class="c-muted" style="${p(`font-size:13px;line-height:20px;color:${L.secondary};`)}">If the button doesn't work, paste this link into your browser:<br><a class="c-muted" href="${url}" target="_blank" style="color:${L.secondary};word-break:break-all;text-decoration:underline;">${url}</a></p>`;
+  return `<p class="c-muted" style="${p(`font-size:13px;line-height:20px;color:${L.secondary};`)}">${escapeHtml(label)}<br><a class="c-muted" href="${url}" target="_blank" style="color:${L.secondary};word-break:break-all;text-decoration:underline;">${url}</a></p>`;
 }
 
 // Footer ----------------------------------------------------------------------
@@ -503,15 +504,21 @@ export interface DocumentInput {
   title: string;
   body: string;
   footer: FooterOptions;
+  /** The message's language (a BCP 47 tag); English when left out. */
+  lang?: string;
+  /** "rtl" for a right-to-left language such as Arabic. */
+  dir?: "ltr" | "rtl";
 }
 
 export function renderDocument(input: DocumentInput): string {
   const kicker = cleanText(input.kicker, 60);
   const width = MAX_WIDTH;
+  const lang = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(input.lang ?? "") ? (input.lang as string) : "en";
+  const dir = input.dir === "rtl" ? "rtl" : "ltr";
   const logo = `<a href="${escapeHtml(SITE_URL)}" target="_blank" style="text-decoration:none;"><img src="${escapeHtml(APP_ICON.src)}" width="${APP_ICON.size}" height="${APP_ICON.size}" alt="Cadence" style="display:block;width:${APP_ICON.size}px;height:${APP_ICON.size}px;border:0;outline:none;text-decoration:none;border-radius:8px;margin:0 0 32px;font-family:${FONT_STACK};font-size:11px;line-height:${APP_ICON.size}px;color:${L.footer};"></a>`;
 
   return `<!doctype html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html lang="${lang}" dir="${dir}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -530,7 +537,7 @@ export function renderDocument(input: DocumentInput): string {
 <table role="presentation" class="c-page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${L.page}" style="background-color:${L.page};">
 <tr><td class="c-outer" align="center" style="padding:40px 12px 48px;">
 <!--[if mso]><table role="presentation" width="${width}" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:${width}px;">
+<table role="presentation" dir="${dir}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:${width}px;">
 <tr><td class="c-card c-edge" bgcolor="${L.card}" style="background-color:${L.card};padding:0 36px 8px;">
 ${logo}
 ${kicker ? `<p class="c-accent" style="${p(`margin:0 0 10px;font-size:15px;line-height:22px;font-weight:700;color:${L.accent};`)}">${escapeHtml(kicker)}</p>` : ""}
@@ -565,12 +572,14 @@ export function compose(input: {
   /** The plain-text part, without the title (compose puts it first). */
   text: (string | false | null | undefined)[];
   footer: FooterOptions;
+  lang?: string;
+  dir?: "ltr" | "rtl";
 }): RenderedEmail {
   const body = input.body.filter((part): part is string => typeof part === "string" && part.length > 0).join("\n");
   return {
     subject: input.subject,
     preheader: input.preheader,
-    html: renderDocument({ subject: input.subject, preheader: input.preheader, kicker: input.kicker, title: input.title, body, footer: input.footer }),
+    html: renderDocument({ subject: input.subject, preheader: input.preheader, kicker: input.kicker, title: input.title, body, footer: input.footer, lang: input.lang, dir: input.dir }),
     text: renderText(input.title, input.text, input.footer),
     category: input.footer.category,
   };

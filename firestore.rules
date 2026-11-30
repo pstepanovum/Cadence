@@ -13,6 +13,7 @@ rules_version = '2';
 //   webhookEvents, mailQueue, deletions
 //   oauthClients, oauthCodes, oauthTokens, oauthGrants
 //   passwordResets (hashed reset tokens; server-only like everything else)
+//   appInvites (account invites with hashed link tokens)
 //
 // Entitlement in particular is written only by the verified Stripe and
 // RevenueCat webhooks on the server; a rule that let a client write it would
