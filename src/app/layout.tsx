@@ -23,7 +23,7 @@ const sourGummy = Sour_Gummy({
   variable: "--font-sour-gummy",
 });
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://cadence.pstepanov.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
