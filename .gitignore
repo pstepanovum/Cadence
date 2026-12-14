@@ -71,3 +71,6 @@ next-env.d.ts
 /playwright-report/
 firebase-debug.log
 firestore-debug.log
+
+# Public Firebase web config for deploy/cloudrun.sh build (see the .example)
+deploy/web-build.env
