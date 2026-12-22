@@ -40,7 +40,8 @@
     "test:server": "firebase emulators:exec --only auth,firestore --project demo-cadence \"node --test --test-concurrency=1 --import ./tests/register.mjs 'tests/server/**/*.test.ts'\"",
     "test:rules": "firebase emulators:exec --only firestore,storage --project demo-cadence \"node --test tests/rules/firestore.test.ts\"",
     "email:preview": "node --import ./tests/register.mjs scripts/email/preview.ts",
-    "email:lint": "node --import ./tests/register.mjs scripts/email/lint.ts"
+    "email:lint": "node --import ./tests/register.mjs scripts/email/lint.ts",
+    "fallow": "fallow"
   },
   "engines": {
     "node": ">=24"
@@ -73,6 +74,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.2.2",
+    "fallow": "3.53.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   },
