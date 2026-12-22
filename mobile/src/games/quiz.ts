@@ -8,7 +8,6 @@ import { pickOne, sample, shuffle, type Rng } from "./random.ts";
 // --- Scoring -----------------------------------------------------------------
 
 export const BASE_POINTS = 10;
-export const MAX_COMBO_BONUS = 10;
 
 /** Points for a correct answer given how many were right in a row before it. */
 export function pointsFor(streakBefore: number): number {

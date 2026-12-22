@@ -18,8 +18,6 @@ const store = storedValue<StoredOnboarding | null>("cadence.onboarding.v1", pars
 
 const blank = (): StoredOnboarding => ({ version: ONBOARDING_VERSION, completedAt: null, position: null, answers: DEFAULT_ANSWERS });
 
-export const onboardingReady = store.ready;
-
 export function getOnboarding(): StoredOnboarding | null {
   return store.get();
 }

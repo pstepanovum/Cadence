@@ -35,17 +35,6 @@ export function useStoredString(key: string): string | null {
   );
 }
 
-/** Writes a value and tells every useStoredString reader. */
-export function writeStored(key: string, value: string | null) {
-  try {
-    if (value === null) window.localStorage.removeItem(key);
-    else window.localStorage.setItem(key, value);
-  } catch {
-    // Storage blocked: the value lives only for this render.
-  }
-  window.dispatchEvent(new Event(STORAGE_EVENT));
-}
-
 export function notifyStored() {
   window.dispatchEvent(new Event(STORAGE_EVENT));
 }

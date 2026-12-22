@@ -17,16 +17,14 @@ export const MCP_RESOURCE_PATH = "/api/mcp";
 export const MCP_RESOURCE_NAME = "Cadence";
 
 export const SUPPORTED_SCOPES = [SCOPE_READ, SCOPE_WRITE] as const;
-export const DEFAULT_SCOPES = [SCOPE_READ];
 
 export const SCOPE_DESCRIPTIONS: Record<string, string> = {
   [SCOPE_READ]: "See your streak, practice totals, recent results and level, look up grammar, and take quizzes. With Cadence Plus: your weak sounds and grammar, due flashcards and full practice history.",
   [SCOPE_WRITE]: "Add flashcards to your review queue and log practice you did.",
 };
 
-/** The consent page (built by the web app) and the sign-in page it sends people to. */
+/** The consent page, built by the web app. */
 export const AUTHORIZATION_PAGE_PATH = "/oauth/authorize";
-export const SIGN_IN_PATH = "/login";
 
 export const AUTHORIZATION_CODE_TTL_MS = 5 * 60 * 1000;
 export const ACCESS_TOKEN_TTL_SECONDS = 60 * 60;

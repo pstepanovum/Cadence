@@ -278,12 +278,6 @@ function currentUser(): User {
   return user;
 }
 
-/** The provider ids on the signed-in account. */
-export function currentProviderIds(): string[] {
-  const user = requireFirebaseAuth().currentUser;
-  return user ? user.providerData.map((info) => info.providerId) : [];
-}
-
 /** Adds Apple or Google to the signed-in account. False when cancelled. */
 export async function linkProvider(method: ProviderMethod): Promise<boolean> {
   const result = await providerCredential(method);

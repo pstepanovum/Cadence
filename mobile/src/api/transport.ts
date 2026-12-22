@@ -41,10 +41,6 @@ export function setLocalAiTransport(next: Transport | null): void {
   localAi = next;
 }
 
-export function getLocalAiTransport(): Transport | null {
-  return localAi;
-}
-
 /**
  * Where an AI request (scoring, speech, transcription, the coach) goes: the
  * paired server when it is connected, otherwise the account transport. The

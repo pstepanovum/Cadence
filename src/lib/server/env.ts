@@ -65,7 +65,3 @@ export function appOrigin(env: Env = process.env): string {
 export function firebaseProjectId(env: Env = process.env): string | null {
   return env.FIREBASE_PROJECT_ID?.trim() || env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() || env.GCLOUD_PROJECT?.trim() || null;
 }
-
-export function isEmulated(env: Env = process.env): boolean {
-  return Boolean(env.FIRESTORE_EMULATOR_HOST);
-}

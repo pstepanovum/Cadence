@@ -48,12 +48,6 @@ export const SITE_LABEL = "cadence.pstepanov.dev";
 export const EMAIL_ASSET_ORIGIN = `${SITE_URL}/email/`;
 export const MAX_WIDTH = 600;
 
-/** Production addresses as the footer names them. Where mail really leaves from is in senders.ts. */
-export const FOOTER_ADDRESSES = {
-  from: "hello@cadence.pstepanov.dev",
-  support: "support@cadence.pstepanov.dev",
-} as const;
-
 /** The postal address US law (CAN-SPAM) asks commercial mail to carry, on the last footer line. CADENCE_POSTAL_ADDRESS overrides it. */
 export const POSTAL_ADDRESS = "7901 4th St N Ste 300, St. Petersburg, FL 33702";
 
@@ -228,10 +222,6 @@ export function withIcon(name: EmailIcon, html: string, options: { size?: number
 /** A section heading inside the body. The page headline is compose's `title`. */
 export function heading(text: string): string {
   return `<h2 class="c-text" style="${p(`margin:0 0 12px;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-0.5px;color:${L.text};`)}">${escapeHtml(text)}</h2>`;
-}
-
-export function subheading(text: string): string {
-  return `<h3 class="c-text" style="${p(`margin:0 0 8px;font-size:17px;line-height:24px;font-weight:700;color:${L.text};`)}">${escapeHtml(text)}</h3>`;
 }
 
 /** A short sentence-case label above a section, in the accent. */

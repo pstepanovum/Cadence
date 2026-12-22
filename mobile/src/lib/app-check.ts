@@ -131,6 +131,3 @@ export async function appCheckHeaders(options: { limitedUse?: boolean } = {}): P
   const token = await getAppCheckToken(options);
   return token ? { "X-Firebase-AppCheck": token } : {};
 }
-
-/** Whether this build can produce App Check tokens at all, for diagnostics. */
-export const appCheckAvailable = Boolean(DEBUG_TOKEN || (attest?.isSupported && endpoint("x")));

@@ -35,9 +35,6 @@ export const PLACEMENT_QUESTIONS: MultipleChoiceExercise[] = [
   q("c2-2", "C2", "His explanation was so ___ that nobody could follow it.", ["convoluted", "concise", "candid", "cogent"], 0, "Convoluted means too complicated to follow."),
 ];
 
-/** About ten seconds a question. */
-export const PLACEMENT_MINUTES = 2;
-
 /**
  * The estimated level from per-question scores (0 to 1, keyed by exercise id).
  * A level counts as reached when at least half its questions are right; the

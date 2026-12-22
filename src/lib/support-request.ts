@@ -30,10 +30,6 @@ export const SUPPORT_LIMITS = { name: 80, email: 254, message: 4000, minMessage:
 export type SupportStatus = "open" | "answered" | "closed";
 export const SUPPORT_STATUSES: readonly SupportStatus[] = ["open", "answered", "closed"];
 
-export function topicLabel(topic: string): string {
-  return SUPPORT_TOPICS.find((entry) => entry.value === topic)?.label ?? "Other";
-}
-
 const EMAIL = /^[^\s@<>"]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,}$/;
 
 /** Drops control characters other than tabs and line breaks, which a pasted message may carry. */

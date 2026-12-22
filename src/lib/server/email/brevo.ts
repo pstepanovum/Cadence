@@ -80,10 +80,6 @@ export function isDryRun(env: Env = process.env): boolean {
   return /^(1|true|yes)$/i.test(env.EMAIL_DRY_RUN?.trim() ?? "");
 }
 
-export function isBrevoConfigured(env: Env = process.env): boolean {
-  return Boolean(env.BREVO_API_KEY?.trim()) || isDryRun(env);
-}
-
 const HEADER_UNSAFE = /[\r\n]/;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

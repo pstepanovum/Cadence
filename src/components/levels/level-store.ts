@@ -74,11 +74,6 @@ export function useLevelPrefs(): LevelPrefs {
   return useSyncExternalStore(subscribe, readLevelPrefs, () => DEFAULT_LEVEL_PREFS);
 }
 
-/** The level a skill practises at right now. */
-export function useLearnerLevel(skill?: LevelSkill): CefrLevel {
-  return levelFor(useLevelPrefs(), skill);
-}
-
 export function currentLevel(skill?: LevelSkill): CefrLevel {
   return levelFor(readLevelPrefs(), skill);
 }

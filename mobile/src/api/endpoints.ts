@@ -14,7 +14,6 @@ import type {
   ModuleWithProgress,
   AttemptPayload,
   PronunciationAssessment,
-  Stats,
   TranscribeResponse,
 } from "@/api/types";
 import { currentLevel } from "@/learning/level-store";
@@ -92,10 +91,6 @@ export function getModules(): Promise<ModuleWithProgress[]> {
 
 export function getLessons(moduleId: number): Promise<LessonWithSummary[]> {
   return api<LessonWithSummary[]>(`/api/modules/${moduleId}/lessons`);
-}
-
-export function getStats(): Promise<Stats> {
-  return api<Stats>("/api/stats");
 }
 
 export function createSession(lessonId: string, moduleId: number): Promise<{ sessionId: string }> {
