@@ -31,7 +31,7 @@ export const SELF_CHECK_LEVELS: { value: CefrLevel; title: string; detail: strin
 }));
 
 /** "≈ IELTS 7.0–8.0 · TOEFL iBT 95–113": the exam equivalents in one short line. */
-export function shortExamLine(level: CefrLevel): string {
+function shortExamLine(level: CefrLevel): string {
   const info = LEVEL_INFO[level];
   const range = (text: string) => text.replace(" to ", "–");
   return `≈ ${[info.ielts ? `IELTS ${range(info.ielts)}` : null, `TOEFL iBT ${range(info.toefl)}`].filter(Boolean).join(" · ")}`;

@@ -31,7 +31,7 @@ export async function removePushDevice(uid: string, installId: string, firestore
   await ref.update({ push: FieldValue.delete() });
 }
 
-export async function pushTokensFor(uids: readonly string[], firestore: Firestore = defaultDb()): Promise<string[]> {
+async function pushTokensFor(uids: readonly string[], firestore: Firestore = defaultDb()): Promise<string[]> {
   const tokens: string[] = [];
   for (const uid of uids) {
     const devices = await firestore.collection("users").doc(uid).collection("devices").get();

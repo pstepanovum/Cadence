@@ -78,7 +78,7 @@ function toInviteUser(user: import("firebase-admin/auth").UserRecord): InviteUse
 }
 
 /** Firebase Admin, as invites need it. */
-export function firebaseInviteAuth(): InviteAuth {
+function firebaseInviteAuth(): InviteAuth {
   return {
     async getUserByEmail(email) {
       try {

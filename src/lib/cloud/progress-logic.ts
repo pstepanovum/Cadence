@@ -5,7 +5,7 @@
 // They follow the local-mode rules in src/lib/local-learn.ts: a passed module
 // stays completed, the best score only goes up, and passing unlocks the next.
 
-export const EXAM_PASS_SCORE = 70;
+const EXAM_PASS_SCORE = 70;
 
 /** users/{uid}/moduleProgress/{moduleId}, with dates as ISO strings. */
 export interface ModuleProgressRecord {

@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
-export const LOCAL_PROFILE_COOKIE = "cadence_local_profile";
+const LOCAL_PROFILE_COOKIE = "cadence_local_profile";
 
 const LOCAL_PROFILE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -40,7 +40,7 @@ export function createDefaultLocalProfile(): LocalProfile {
   };
 }
 
-export function parseLocalProfile(
+function parseLocalProfile(
   value: string | null | undefined,
 ): LocalProfile | null {
   if (!value) {

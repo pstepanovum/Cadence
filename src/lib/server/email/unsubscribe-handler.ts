@@ -37,13 +37,13 @@ export interface UnsubscribeDeps {
 }
 
 /** What each list is called on the page. */
-export const LIST_LABELS: Record<EmailList, { name: string; detail: string }> = {
+const LIST_LABELS: Record<EmailList, { name: string; detail: string }> = {
   reminders: { name: "practice reminders", detail: "Streak checks, weekly summaries, badges and nudges when you've been away." },
   lifecycle: { name: "getting-started tips", detail: "A few short emails in your first two weeks on how to get the most from Cadence." },
   newsletter: { name: "product news and offers", detail: "New lessons, what changed in Cadence, and the occasional offer." },
 };
 
-export function readClaim(token: string | null, env?: Env): UnsubscribeClaim | null {
+function readClaim(token: string | null, env?: Env): UnsubscribeClaim | null {
   try {
     return verifyUnsubscribeToken(token, env);
   } catch {
@@ -59,7 +59,7 @@ const isTest = (claim: UnsubscribeClaim) => claim.subject === TEST_UNSUBSCRIBE_S
 const L = tone.light;
 const D = tone.dark;
 
-export function unsubscribePage(input: { kicker: string; title: string; body: string; action?: { href: string; label: string } }, status = 200): Response {
+function unsubscribePage(input: { kicker: string; title: string; body: string; action?: { href: string; label: string } }, status = 200): Response {
   const form = input.action
     ? `<form method="post" action="${escapeHtml(input.action.href)}"><input type="hidden" name="source" value="page"><button type="submit">${escapeHtml(input.action.label)}</button></form>`
     : "";

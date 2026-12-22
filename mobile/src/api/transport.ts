@@ -23,7 +23,7 @@ export function setTransport(next: Transport | null): void {
 }
 
 /** Thrown when a screen asks for data before any server is available. */
-export class NoTransportError extends Error {
+class NoTransportError extends Error {
   constructor() {
     super("Cadence is not connected to a server yet.");
     this.name = "NoTransportError";

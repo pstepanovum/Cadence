@@ -117,7 +117,7 @@ async function fetchToken(keep: boolean): Promise<string | null> {
  * (replay protection, the newsletter): sending the shared cached one there
  * would spend it, and the next such call within the hour would be refused.
  */
-export async function getAppCheckToken({ limitedUse = false }: { limitedUse?: boolean } = {}): Promise<string | null> {
+async function getAppCheckToken({ limitedUse = false }: { limitedUse?: boolean } = {}): Promise<string | null> {
   if (failedAt && Date.now() - failedAt < FAILURE_BACKOFF_MS) return null;
   if (limitedUse) return fetchToken(false);
   if (cached && cached.expiresAt - MARGIN_MS > Date.now()) return cached.token;

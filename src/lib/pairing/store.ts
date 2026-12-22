@@ -69,7 +69,7 @@ export function resolveDataDir(): string {
   return join(homedir(), ".cadence");
 }
 
-export function resolvePairingFile(): string {
+function resolvePairingFile(): string {
   return join(resolveDataDir(), "pairing.json");
 }
 

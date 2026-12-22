@@ -65,7 +65,7 @@ export function getAdvanced(): AdvancedState {
   return snapshot.state;
 }
 
-export function updateAdvanced(mutate: (state: AdvancedState) => AdvancedState) {
+function updateAdvanced(mutate: (state: AdvancedState) => AdvancedState) {
   ensureLoaded();
   const { learner, loaded } = snapshot;
   if (!learner || !loaded) return;

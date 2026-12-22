@@ -27,7 +27,7 @@ export function PhraseDetail({ id }: { id: string }) {
   return <PhraseView phrase={phrase} audioUrl={content.audio[phrase.id] ?? null} />;
 }
 
-export function PhraseView({ phrase, audioUrl }: { phrase: Phrase; audioUrl: string | null }) {
+function PhraseView({ phrase, audioUrl }: { phrase: Phrase; audioUrl: string | null }) {
   const state = useAdvancedState();
   const listed = state.list.some((i) => i.itemId === phrase.id);
   const stage = mastery(state.cards[phrase.id]);

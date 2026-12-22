@@ -33,7 +33,7 @@ export async function readAudio(form: FormData): Promise<AudioUpload | Response>
   return check.ok ? check.audio : errorResponse(check.status, check.error, check.message);
 }
 
-export function engineErrorResponse(error: unknown): Response {
+function engineErrorResponse(error: unknown): Response {
   if (error instanceof EngineError) return errorResponse(error.status, error.code, error.message);
   if (error instanceof GeminiError) return errorResponse(502, "engine_failed", "The AI service didn't answer. Try again in a moment.");
   console.error("AI engine call failed:", error instanceof Error ? error.message : error);

@@ -47,7 +47,7 @@ export function useCompactHeight(): boolean {
  * has. At default text sizes it is a plain column that can centre or spread
  * its children; at accessibility sizes, or above the keyboard, it scrolls.
  */
-export function FitScrollView({
+function FitScrollView({
   children,
   contentStyle,
   style,

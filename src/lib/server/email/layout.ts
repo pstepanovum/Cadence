@@ -46,7 +46,7 @@ export interface RenderedEmail {
 export const SITE_URL = "https://cadence.pstepanov.dev";
 export const SITE_LABEL = "cadence.pstepanov.dev";
 export const EMAIL_ASSET_ORIGIN = `${SITE_URL}/email/`;
-export const MAX_WIDTH = 600;
+const MAX_WIDTH = 600;
 
 /** The postal address US law (CAN-SPAM) asks commercial mail to carry, on the last footer line. CADENCE_POSTAL_ADDRESS overrides it. */
 export const POSTAL_ADDRESS = "7901 4th St N Ste 300, St. Petersburg, FL 33702";
@@ -93,7 +93,7 @@ export const tone = {
   },
 } as const;
 
-export const FONT_STACK = "'Funnel Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+const FONT_STACK = "'Funnel Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 const MONO_STACK = "'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
 const FONT_LINK = "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700;800&display=swap";
 
@@ -186,7 +186,7 @@ export function appUrl(path: `/${string}`, origin = SITE_URL): string {
 // sees.
 
 /** "day streak" -> "Day streak". */
-export function sentenceCase(text: string): string {
+function sentenceCase(text: string): string {
   return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
 
@@ -500,7 +500,7 @@ export interface DocumentInput {
   dir?: "ltr" | "rtl";
 }
 
-export function renderDocument(input: DocumentInput): string {
+function renderDocument(input: DocumentInput): string {
   const kicker = cleanText(input.kicker, 60);
   const width = MAX_WIDTH;
   const lang = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(input.lang ?? "") ? (input.lang as string) : "en";
@@ -545,7 +545,7 @@ ${input.body}
 </html>`;
 }
 
-export function renderText(title: string, blocks: (string | false | null | undefined)[], footer: FooterOptions): string {
+function renderText(title: string, blocks: (string | false | null | undefined)[], footer: FooterOptions): string {
   const body = [title, ...blocks].filter((block): block is string => typeof block === "string" && block.length > 0).join("\n\n");
   return `${body}\n\n--\n${footerText(footer)}\n`;
 }

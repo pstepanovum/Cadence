@@ -9,14 +9,14 @@ import { parseLevelPrefs, type LevelPrefs } from "../platform/levels";
 import { SEEN_MAX_LENGTH, decodeSeen, encodeSeen } from "../platform/placement";
 
 export { PRACTICE_FOCUS_VALUES };
-export const PRACTICE_CADENCE_VALUES = [
+const PRACTICE_CADENCE_VALUES = [
   "5-minutes",
   "15-minutes",
   "30-minutes",
   "weekend-only",
 ] as const;
 
-export const DISPLAY_NAME_MAX_LENGTH = 60;
+const DISPLAY_NAME_MAX_LENGTH = 60;
 
 export interface ProfileUpdate {
   displayName?: string;

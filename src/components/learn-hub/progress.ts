@@ -61,7 +61,7 @@ export function useCardStates(): Record<string, CardState> {
   return useMemo(() => parse<Record<string, CardState>>(raw, {}), [raw]);
 }
 
-export function loadSummary(): ProgressSummary {
+function loadSummary(): ProgressSummary {
   return read<ProgressSummary>(SUMMARY_KEY, emptySummary());
 }
 

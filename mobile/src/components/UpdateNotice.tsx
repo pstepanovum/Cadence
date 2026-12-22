@@ -15,7 +15,7 @@ const BUILD = Number.parseInt(Application.nativeBuildVersion ?? "", 10);
 const INSTALLED = { version: Application.nativeApplicationVersion ?? null, build: Number.isFinite(BUILD) ? BUILD : null };
 
 /** Checked on launch and on return to the foreground, at most once an hour. */
-export function useUpdateNotice(): UpdateNotice {
+function useUpdateNotice(): UpdateNotice {
   const query = useQuery({
     queryKey: ["app-version"],
     queryFn: getVersionInfo,

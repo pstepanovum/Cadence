@@ -8,7 +8,7 @@
 // Unset, or shorter than 32 characters, means every call is refused.
 import { createHash, timingSafeEqual } from "node:crypto";
 
-export const ADMIN_SECRET_MIN_LENGTH = 32;
+const ADMIN_SECRET_MIN_LENGTH = 32;
 
 export function isAdminAuthorized(header: string | null, env: Record<string, string | undefined> = process.env): boolean {
   const secret = env.ADMIN_SECRET?.trim();

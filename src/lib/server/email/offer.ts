@@ -16,7 +16,7 @@
 type Env = Record<string, string | undefined>;
 
 /** Cadence in App Store Connect. */
-export const APP_STORE_APP_ID = "6826485399";
+const APP_STORE_APP_ID = "6826485399";
 
 export interface Offer {
   code: string;

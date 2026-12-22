@@ -81,7 +81,7 @@ function credentialFromError(method: ProviderMethod, cause: unknown): OAuthCrede
  * Phones, iPads and Safari get the redirect straight away: popups there are
  * either blocked or lose their result to storage partitioning.
  */
-export function prefersRedirect(userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
+function prefersRedirect(userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
   if (/iPhone|iPad|iPod|Android|Mobile/i.test(userAgent)) return true;
   return /Safari/i.test(userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/i.test(userAgent);
 }

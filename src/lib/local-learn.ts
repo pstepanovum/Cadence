@@ -9,7 +9,7 @@ import {
 } from "@/lib/pairing/learn-store";
 import { resolveDeviceFromRequest } from "@/lib/pairing/request";
 
-export const LOCAL_LEARN_STATE_COOKIE = "cadence_local_learn_state";
+const LOCAL_LEARN_STATE_COOKIE = "cadence_local_learn_state";
 
 const LOCAL_LEARN_STATE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -79,7 +79,7 @@ function createDefaultLearnState(): CompactLocalLearnState {
   };
 }
 
-export function parseLocalLearnState(
+function parseLocalLearnState(
   value: string | null | undefined,
 ): CompactLocalLearnState {
   if (!value) {
@@ -122,7 +122,7 @@ export function parseLocalLearnState(
   }
 }
 
-export function readLocalLearnStateFromCookies(cookieStore: CookieReader) {
+function readLocalLearnStateFromCookies(cookieStore: CookieReader) {
   return parseLocalLearnState(cookieStore.get(LOCAL_LEARN_STATE_COOKIE)?.value);
 }
 

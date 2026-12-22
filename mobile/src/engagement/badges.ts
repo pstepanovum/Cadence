@@ -31,11 +31,11 @@ export interface ContentFacts {
   topics: { id: string; title: string; grammarPointIds: string[] }[];
 }
 
-export const STREAK_BADGES = [7, 30, 100] as const;
-export const CARD_BADGES = [100, 1000] as const;
+const STREAK_BADGES = [7, 30, 100] as const;
+const CARD_BADGES = [100, 1000] as const;
 /** A grammar point counts as mastered at this smoothed accuracy and attempt count. */
-export const GRAMMAR_MASTER_EMA = 85;
-export const GRAMMAR_MASTER_ATTEMPTS = 5;
+const GRAMMAR_MASTER_EMA = 85;
+const GRAMMAR_MASTER_ATTEMPTS = 5;
 
 export interface BadgeInput {
   state: LearningState;

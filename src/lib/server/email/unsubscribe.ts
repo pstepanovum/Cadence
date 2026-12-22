@@ -14,7 +14,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import type { EmailList } from "./layout";
 
-export const EMAIL_LISTS: readonly EmailList[] = ["reminders", "lifecycle", "newsletter"];
+const EMAIL_LISTS: readonly EmailList[] = ["reminders", "lifecycle", "newsletter"];
 
 /** The subject of test sends' unsubscribe links. Its token unsubscribes no one. */
 export const TEST_UNSUBSCRIBE_SUBJECT = "test-recipient-noop";
@@ -22,7 +22,7 @@ export const UNSUBSCRIBE_PATH = "/api/email/unsubscribe";
 
 type Env = Record<string, string | undefined>;
 
-export class UnsubscribeNotConfiguredError extends Error {}
+class UnsubscribeNotConfiguredError extends Error {}
 
 function secretFrom(env: Env): string {
   const secret = env.EMAIL_UNSUBSCRIBE_SECRET?.trim();

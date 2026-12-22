@@ -20,7 +20,7 @@ import { addToPracticeList, removeFromPracticeList, type PracticeListItem } from
 import { metadataForSync, type RecordingIndex } from "@/lib/platform/recordings.ts";
 import { dayKey, review, type CardState, type Grade } from "@/lib/platform/srs.ts";
 
-export const ADVANCED_KEY = "cadence.advanced.v1";
+const ADVANCED_KEY = "cadence.advanced.v1";
 const INSTALL_KEY = "cadence.install.v1";
 
 export type StoredCard = CardState & { updatedAt: number };
@@ -229,7 +229,7 @@ export function syncAdvanced(): Promise<void> {
   return running;
 }
 
-export function scheduleAdvancedSync(delayMs = 4000) {
+function scheduleAdvancedSync(delayMs = 4000) {
   if (typeof window === "undefined" || syncing) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => {

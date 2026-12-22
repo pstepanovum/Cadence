@@ -36,7 +36,7 @@ export interface StripeApi {
   customerUid(customerId: string): Promise<string | null>;
 }
 
-export const liveStripeApi: StripeApi = {
+const liveStripeApi: StripeApi = {
   async retrieveSubscription(id) {
     if (!isStripeKeyConfigured()) return null;
     try {

@@ -34,7 +34,7 @@ export interface WelcomeProps {
   name?: string;
 }
 
-export const WELCOME_STEPS = [
+const WELCOME_STEPS = [
   { title: "Take the placement test", body: "Ten minutes of questions and one short spoken answer to find your level." },
   { title: "Follow today's plan", body: "A 10 to 15 minute mix of sounds, grammar and review, picked for you each day." },
   { title: "Open the mouth map", body: "See where your tongue and lips go for any sound, then record and compare." },

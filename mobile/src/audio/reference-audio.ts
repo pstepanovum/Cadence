@@ -14,7 +14,7 @@ const MIN_AUDIO_BYTES = 128;
 /** Keep the cache bounded — it is generated audio and cheap to fetch again. */
 const MAX_CACHED_CLIPS = 240;
 
-export class ReferenceAudioError extends Error {
+class ReferenceAudioError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "ReferenceAudioError";

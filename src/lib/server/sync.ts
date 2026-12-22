@@ -19,14 +19,14 @@ import { mailKey, queueMailInTx } from "./email/queue";
 import { LIMITS, decide, rateLimitKey, type RateLimitRule } from "./rate-limit";
 import { mergeByLastAt, mergeCards, type AttemptRecord, type CardRecord, type GrammarMastery, type PushInput, type SoundMastery } from "./sync-input";
 
-export const INBOX_CAP = 200;
+const INBOX_CAP = 200;
 const ATTEMPTS_PER_DOC = 500;
 
 function userRef(firestore: Firestore, uid: string) {
   return firestore.collection("users").doc(uid);
 }
 
-export function summaryRef(firestore: Firestore, uid: string) {
+function summaryRef(firestore: Firestore, uid: string) {
   return userRef(firestore, uid).collection("progress").doc("summary");
 }
 

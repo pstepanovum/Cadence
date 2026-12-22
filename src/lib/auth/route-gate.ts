@@ -3,7 +3,7 @@
 // Where a request may go, given its mode and sign-in state. Pure so the
 // proxy's redirects can be tested; src/lib/auth/proxy.ts supplies the inputs.
 
-export const PROTECTED_ROUTES = [
+const PROTECTED_ROUTES = [
   "/dashboard",
   "/learn",
   "/conversation",
@@ -20,7 +20,7 @@ export const PROTECTED_ROUTES = [
 // /reset-password and /verify-email are deliberately absent: they open links
 // from an email, which must work signed in or out and on a browser left in
 // local mode. The pages themselves handle a build without Firebase.
-export const CLOUD_ONLY_ROUTES = [
+const CLOUD_ONLY_ROUTES = [
   "/login",
   "/signup",
   "/forgot-password",
@@ -31,7 +31,7 @@ export const CLOUD_ONLY_ROUTES = [
 /** Cloud-only routes that need a signed-in user, unlike the sign-in pages. */
 const SIGNED_IN_CLOUD_ROUTES = ["/checkout", "/onboarding"] as const;
 
-export function matchesRoute(pathname: string, routes: readonly string[]) {
+function matchesRoute(pathname: string, routes: readonly string[]) {
   return routes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 

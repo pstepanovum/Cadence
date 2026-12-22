@@ -14,7 +14,7 @@ export const SUPPORT_TOPICS = [
 
 export type SupportTopic = (typeof SUPPORT_TOPICS)[number]["value"];
 
-export const SUPPORT_PLATFORMS = ["web", "desktop", "ios"] as const;
+const SUPPORT_PLATFORMS = ["web", "desktop", "ios"] as const;
 export type SupportPlatform = (typeof SUPPORT_PLATFORMS)[number];
 
 export interface SupportRequest {
@@ -33,7 +33,7 @@ export const SUPPORT_STATUSES: readonly SupportStatus[] = ["open", "answered", "
 const EMAIL = /^[^\s@<>"]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,}$/;
 
 /** Drops control characters other than tabs and line breaks, which a pasted message may carry. */
-export function cleanSupportText(value: string): string {
+function cleanSupportText(value: string): string {
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, "").trim();
 }
 
@@ -64,7 +64,7 @@ export function checkSupportRequest(input: unknown): SupportCheck {
 }
 
 /** A reply typed on the owner's dashboard. */
-export const REPLY_LIMITS = { min: 2, max: 8000 } as const;
+const REPLY_LIMITS = { min: 2, max: 8000 } as const;
 
 export function checkReply(input: unknown): { ok: true; message: string } | { ok: false; message: string } {
   const message = typeof input === "string" ? cleanSupportText(input) : "";

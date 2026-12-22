@@ -25,8 +25,8 @@ export const LIFECYCLE_STEPS = [
 export type LifecycleStep = (typeof LIFECYCLE_STEPS)[number];
 export type LifecycleStepId = LifecycleStep["id"];
 
-export const EVENING = { fromHour: 18, toHour: 21 } as const;
-export const INACTIVE_STOP_DAYS = 21;
+const EVENING = { fromHour: 18, toHour: 21 } as const;
+const INACTIVE_STOP_DAYS = 21;
 /** How far back the runner looks for new accounts: the last step plus its day of grace. */
 export const LIFECYCLE_WINDOW_DAYS = 15;
 const GRACE_DAYS = 1;

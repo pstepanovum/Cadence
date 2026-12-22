@@ -93,7 +93,7 @@ function constantTimeEquals(left: string, right: string) {
 }
 
 /** PKCE S256 only: base64url(sha256(verifier)) must equal the stored challenge. */
-export function verifyPkce(codeVerifier: string, codeChallenge: string) {
+function verifyPkce(codeVerifier: string, codeChallenge: string) {
   if (!/^[A-Za-z0-9\-._~]{43,128}$/.test(codeVerifier) || !codeChallenge) {
     return false;
   }
@@ -527,7 +527,7 @@ const MAX_BATCH_WRITES = 450;
  * refresh for as long as the refresh token would have lived, so it can hold
  * several hundred token documents, more than one batch may carry.
  */
-export async function deleteInChunks(refs: DocumentReference[]) {
+async function deleteInChunks(refs: DocumentReference[]) {
   const db = adminDb();
 
   for (let offset = 0; offset < refs.length; offset += MAX_BATCH_WRITES) {
@@ -551,7 +551,7 @@ async function deleteGrantTokens(grantId: string) {
  * the mark is written no refresh can issue new tokens for it, and the sweep
  * that follows catches any that finished just before.
  */
-export async function revokeGrantById(grantId: string, reason = "revoked") {
+async function revokeGrantById(grantId: string, reason = "revoked") {
   await adminDb()
     .collection(COLLECTIONS.grants)
     .doc(grantId)

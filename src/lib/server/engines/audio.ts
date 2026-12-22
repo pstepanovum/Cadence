@@ -33,7 +33,7 @@ export function wavSeconds(bytes: Uint8Array): number | null {
 const COMPRESSED_MAX_BYTES_PER_SECOND = 24000;
 
 /** Seconds to cap and charge: the container's real playing time, never less than the byte floor. Null when unreadable. */
-export function estimateSeconds(bytes: Uint8Array, container: AudioContainer): number | null {
+function estimateSeconds(bytes: Uint8Array, container: AudioContainer): number | null {
   const duration = audioDuration(bytes, container);
   if (duration === null) return null;
   if (container === "wav") return duration;

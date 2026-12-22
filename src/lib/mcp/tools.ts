@@ -20,7 +20,7 @@ import { addToInbox, applyActivities, getSummary } from "../server/sync";
 import type { AttemptRecord, GrammarMastery, SoundMastery } from "../server/sync-input";
 import { expectedAnswer, matchingMappingFromOptions, pickExercises, presentExercise, signQuiz, verifyQuiz, QUIZ_TTL_MS } from "./quiz";
 
-export const PLUS_REQUIRED = "This needs Cadence Plus. The free connector covers your progress overview, streak, grammar lookup, quizzes and adding flashcards.";
+const PLUS_REQUIRED = "This needs Cadence Plus. The free connector covers your progress overview, streak, grammar lookup, quizzes and adding flashcards.";
 
 export interface ToolContext {
   uid: string;
@@ -327,7 +327,7 @@ export function registerWriteTools(server: McpServer, ctx: ToolContext) {
 
 type GivenAnswer = { choice?: number; matches?: string[]; gaps?: string[]; tokens?: string[]; text?: string } | undefined;
 
-export function toExerciseAnswer(exercise: Exercise, given: GivenAnswer): ExerciseAnswer | null {
+function toExerciseAnswer(exercise: Exercise, given: GivenAnswer): ExerciseAnswer | null {
   if (!given) return null;
   switch (exercise.kind) {
     case "multiple_choice":
@@ -347,7 +347,7 @@ export function toExerciseAnswer(exercise: Exercise, given: GivenAnswer): Exerci
   }
 }
 
-export function trendOf(history: { day: string; score: number }[]): "up" | "down" | "flat" | "new" {
+function trendOf(history: { day: string; score: number }[]): "up" | "down" | "flat" | "new" {
   if (history.length < 4) return "new";
   const half = Math.floor(history.length / 2);
   const avg = (items: { score: number }[]) => items.reduce((s, h) => s + h.score, 0) / items.length;

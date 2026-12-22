@@ -26,7 +26,7 @@ export async function readTextCapped(request: Request, maxBytes: number): Promis
   return new TextDecoder().decode(bytes);
 }
 
-export async function readBytesCapped(request: Request, maxBytes: number): Promise<Uint8Array> {
+async function readBytesCapped(request: Request, maxBytes: number): Promise<Uint8Array> {
   if (!request.body) return new Uint8Array();
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -77,7 +77,7 @@ export async function readJsonObject(request: Request, maxBytes = 64 * 1024): Pr
 }
 
 /** How many proxies in front of the server append to X-Forwarded-For (TRUSTED_PROXY_HOPS, default 1). */
-export function trustedProxyHops(): number {
+function trustedProxyHops(): number {
   const parsed = Number.parseInt(process.env.TRUSTED_PROXY_HOPS ?? "", 10);
   return Number.isFinite(parsed) && parsed >= 1 && parsed <= 5 ? parsed : 1;
 }

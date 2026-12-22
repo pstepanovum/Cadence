@@ -238,13 +238,13 @@ function localSynthesizer(base: string): Synthesizer {
   };
 }
 
-export const TTS_VOICES: Record<string, { languageCode: string; name: string }> = {
+const TTS_VOICES: Record<string, { languageCode: string; name: string }> = {
   "en-US": { languageCode: "en-US", name: process.env.TTS_VOICE_US?.trim() || "en-US-Neural2-F" },
   "en-GB": { languageCode: "en-GB", name: process.env.TTS_VOICE_GB?.trim() || "en-GB-Neural2-B" },
 };
 
 /** The cache key the content pipeline uses too: sha256 of voice|rate|text. */
-export function ttsCacheKey(voice: string, rate: number, text: string): string {
+function ttsCacheKey(voice: string, rate: number, text: string): string {
   return createHash("sha256").update(`${voice}|${rate}|${text}`).digest("hex");
 }
 

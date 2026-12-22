@@ -18,7 +18,7 @@ import {
 } from "@/lib/platform/vocal-tract/index.ts";
 
 /** The shape at `t` (0 to 1) along a target: a trajectory, or its steady params. */
-export function shapeAt(target: ArticulationTarget, t: number): VocalTractParams {
+function shapeAt(target: ArticulationTarget, t: number): VocalTractParams {
   if (target.trajectory && target.trajectory.length > 0) return paramsAt(target.trajectory, t);
   return target.params ?? NEUTRAL_PARAMS;
 }

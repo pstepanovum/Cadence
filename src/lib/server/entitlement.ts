@@ -65,7 +65,7 @@ function millis(value: unknown): number | null {
   return null;
 }
 
-export function readPlusRecord(value: unknown): StoredPlusRecord | null {
+function readPlusRecord(value: unknown): StoredPlusRecord | null {
   if (!value || typeof value !== "object") return null;
   const v = value as Record<string, unknown>;
   if (v.source !== "stripe" && v.source !== "app_store" && v.source !== "code") return null;

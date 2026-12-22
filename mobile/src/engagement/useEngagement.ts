@@ -30,13 +30,13 @@ async function loadFacts(): Promise<ContentFacts> {
   return { lessonsByLevel, topics: [...topics.values()] };
 }
 
-export function useContentFacts(): ContentFacts {
+function useContentFacts(): ContentFacts {
   const query = useQuery({ queryKey: ["packs", "facts"], queryFn: loadFacts, staleTime: Infinity });
   return query.data ?? EMPTY_FACTS;
 }
 
 /** Today's local day, moving on at midnight and when the app comes back. */
-export function useTodayKey(): string {
+function useTodayKey(): string {
   const [day, setDay] = useState(() => todayKey());
   useEffect(() => {
     const check = () => setDay(todayKey());

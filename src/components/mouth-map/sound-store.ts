@@ -20,7 +20,7 @@ export function loadSoundStore(): SoundStore {
   }
 }
 
-export function saveSoundStore(store: SoundStore): void {
+function saveSoundStore(store: SoundStore): void {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(store));
   } catch {

@@ -18,7 +18,7 @@ import { notifyStored } from "@/hooks/use-stored";
 import { addInboxCards, cardsSince, marksFor, mergePulledCards, pushBodies, type CustomCard, type SyncMarks, type SyncedCard } from "@/components/learn-hub/sync-logic";
 
 export const SRS_KEY = "cadence.srs.v1";
-export const CUSTOM_KEY = "cadence.cards.custom.v1";
+const CUSTOM_KEY = "cadence.cards.custom.v1";
 const MARKS_KEY = "cadence.sync.v1";
 const INSTALL_KEY = "cadence.install.v1";
 

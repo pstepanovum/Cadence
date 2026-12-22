@@ -6,11 +6,11 @@
 import { shiftDay } from "../platform/progress-model.ts";
 
 /** A freeze is earned for every this many days in a row. */
-export const FREEZE_EVERY = 7;
+const FREEZE_EVERY = 7;
 /** Freezes kept in the bank; more are not earned until one is spent. */
 export const MAX_FREEZES = 2;
 /** How many days of history the phone keeps for the streak. */
-export const ACTIVE_DAYS_KEPT = 400;
+const ACTIVE_DAYS_KEPT = 400;
 
 export interface StreakStatus {
   /** Days in the current streak, frozen days not counted. */
@@ -27,7 +27,7 @@ export interface StreakStatus {
 }
 
 /** Days with practice, unique and sorted, trimmed to the history kept. */
-export function normaliseDays(days: readonly string[], today: string): string[] {
+function normaliseDays(days: readonly string[], today: string): string[] {
   const unique = [...new Set(days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today))].sort();
   return unique.slice(-ACTIVE_DAYS_KEPT);
 }

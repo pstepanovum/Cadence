@@ -8,7 +8,7 @@
 import { VOCABULARY, type VocabWord } from "../../data/vocabulary.ts";
 import { shiftDay } from "../../platform/progress-model.ts";
 
-export const WIDGET_SNAPSHOT_VERSION = 1;
+const WIDGET_SNAPSHOT_VERSION = 1;
 /** Words carried ahead, so the medium widget changes at midnight on its own. */
 export const WORD_DAYS = 8;
 

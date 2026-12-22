@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { CEFR_LEVELS } from "@/lib/platform/content-model.ts";
 import type { ProgressSummary } from "@/lib/platform/progress-model.ts";
 
-export function drawShareCard(summary: ProgressSummary, streak: number): HTMLCanvasElement {
+function drawShareCard(summary: ProgressSummary, streak: number): HTMLCanvasElement {
   const size = 1080;
   const canvas = document.createElement("canvas");
   canvas.width = size;

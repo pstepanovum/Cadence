@@ -9,7 +9,7 @@ export interface Prefs {
   dailyGoal: DailyGoal;
 }
 
-export const DEFAULT_PREFS: Prefs = { sounds: true, haptics: true, dailyGoal: DEFAULT_DAILY_GOAL };
+const DEFAULT_PREFS: Prefs = { sounds: true, haptics: true, dailyGoal: DEFAULT_DAILY_GOAL };
 
 function parsePrefs(raw: unknown): Prefs {
   const o = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;

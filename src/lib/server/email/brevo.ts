@@ -76,7 +76,7 @@ export function maskAddress(email: string): string {
   return `${local.slice(0, 1)}***@${domain}`;
 }
 
-export function isDryRun(env: Env = process.env): boolean {
+function isDryRun(env: Env = process.env): boolean {
   return /^(1|true|yes)$/i.test(env.EMAIL_DRY_RUN?.trim() ?? "");
 }
 

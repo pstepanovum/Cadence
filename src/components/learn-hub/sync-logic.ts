@@ -26,7 +26,7 @@ export interface SyncMarks {
   pullCursor: string | null;
 }
 
-export const EMPTY_MARKS: SyncMarks = { uid: null, importedAt: null, pushedAt: 0, pullCursor: null };
+const EMPTY_MARKS: SyncMarks = { uid: null, importedAt: null, pushedAt: 0, pullCursor: null };
 
 /** At most this many cards per request, as the server allows. */
 export const MAX_CARDS_PER_PUSH = 2000;

@@ -31,7 +31,7 @@ export interface CoachVoiceSettings {
   accent: (typeof VOICE_ACCENTS)[number];
 }
 
-export const DEFAULT_COACH_VOICE: CoachVoiceSettings = {
+const DEFAULT_COACH_VOICE: CoachVoiceSettings = {
   gender: "female",
   age: "elderly",
   pitch: "moderate",
@@ -39,7 +39,7 @@ export const DEFAULT_COACH_VOICE: CoachVoiceSettings = {
 };
 
 /** The `instruct` string the TTS route expects, e.g. "female, elderly, moderate pitch, american accent". */
-export function voiceInstruct(settings: CoachVoiceSettings): string {
+function voiceInstruct(settings: CoachVoiceSettings): string {
   return `${settings.gender}, ${settings.age}, ${settings.pitch} pitch, ${settings.accent} accent`;
 }
 

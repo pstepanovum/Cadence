@@ -97,7 +97,7 @@ export function quotaSummary(used: DailyUsage) {
  * Rough spend per request, in US dollars, to trip the breaker well before a
  * bill surprises anyone. Deliberately on the high side of list prices.
  */
-export function estimateCostUsd(capability: AiCapability, cost: DailyUsage): number {
+function estimateCostUsd(capability: AiCapability, cost: DailyUsage): number {
   switch (capability) {
     case "score":
       return cost.audioSeconds * 0.00005; // Cloud Run CPU seconds for the phoneme model
@@ -113,7 +113,7 @@ export function estimateCostUsd(capability: AiCapability, cost: DailyUsage): num
   }
 }
 
-export function dailyBudgetUsd(env: Record<string, string | undefined> = process.env): number {
+function dailyBudgetUsd(env: Record<string, string | undefined> = process.env): number {
   const value = Number(env.AI_DAILY_BUDGET_USD);
   return Number.isFinite(value) && value > 0 ? value : 25;
 }

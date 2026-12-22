@@ -48,7 +48,7 @@ export const FALLBACK_PLANS: PlusPlan[] = [
 ];
 
 /** RevenueCat's PURCHASES_ERROR_CODE string values. */
-export const STORE_ERROR_CODES = {
+const STORE_ERROR_CODES = {
   cancelled: "1",
   notAllowed: "3",
   alreadyPurchased: "6",

@@ -69,7 +69,7 @@ async function verify(
 }
 
 /** Account deletion and email changes need a sign-in within this many seconds. */
-export const RECENT_AUTH_SECONDS = 5 * 60;
+const RECENT_AUTH_SECONDS = 5 * 60;
 
 export function isRecentAuth(identity: CloudIdentity, nowMs = Date.now()): boolean {
   return nowMs / 1000 - identity.authTime <= RECENT_AUTH_SECONDS;

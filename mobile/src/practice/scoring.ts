@@ -9,8 +9,8 @@
 
 export type ScoreStatus = "correct" | "mixed" | "needs-work";
 
-export const SCORE_GOOD = 70;
-export const SCORE_OK = 50;
+const SCORE_GOOD = 70;
+const SCORE_OK = 50;
 
 /** Clamps anything the engine returns into a displayable 0-100 integer. */
 export function normalizeScore(score: number): number {

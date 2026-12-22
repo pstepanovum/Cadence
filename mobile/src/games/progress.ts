@@ -29,8 +29,8 @@ export interface GameProgress {
   days: string[];
 }
 
-export const MAX_RESULTS = 100;
-export const MAX_DAYS = 90;
+const MAX_RESULTS = 100;
+const MAX_DAYS = 90;
 
 export function emptyProgress(): GameProgress {
   return { v: 1, cards: {}, results: [], bests: {}, days: [] };

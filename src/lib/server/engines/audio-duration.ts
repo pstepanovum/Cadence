@@ -89,7 +89,7 @@ export function opusPacketSeconds(packet: Uint8Array, offset = 0, length = packe
 // Ogg -----------------------------------------------------------------------
 
 /** Ogg Opus: every packet's own duration, summed. Other Ogg codecs are null. */
-export function oggOpusDuration(bytes: Uint8Array): number | null {
+function oggOpusDuration(bytes: Uint8Array): number | null {
   let offset = 0;
   let seconds = 0;
   let packetIndex = 0;
@@ -230,7 +230,7 @@ function blockSeconds(bytes: Uint8Array, start: number, end: number): number | n
 }
 
 /** WebM with an Opus track: every block's packets, summed. Other codecs are null. */
-export function webmOpusDuration(bytes: Uint8Array): number | null {
+function webmOpusDuration(bytes: Uint8Array): number | null {
   let offset = 0;
   let seconds = 0;
   let blocks = 0;
@@ -278,7 +278,7 @@ const AAC_MAX_RATE = 96000;
  * the sample count gives a floor no table can shrink, because every AAC frame
  * holds at least 1024 samples at no more than 96 kHz. The larger one counts.
  */
-export function mp4AacDuration(bytes: Uint8Array): number | null {
+function mp4AacDuration(bytes: Uint8Array): number | null {
   const data = view(bytes);
   let offset = 0;
   let end = bytes.length;
@@ -349,7 +349,7 @@ const MP3_BITRATES = {
 const MP3_RATES = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] } as Record<number, number[]>;
 
 /** MP3 (Layer III): every frame header walked in turn. */
-export function mp3Duration(bytes: Uint8Array): number | null {
+function mp3Duration(bytes: Uint8Array): number | null {
   let offset = 0;
   if (ascii(bytes, 0, 3) === "ID3" && bytes.length >= 10) {
     offset = 10 + (((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f));

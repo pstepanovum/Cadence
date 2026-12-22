@@ -59,7 +59,7 @@ const HEIGHT: Record<string, string> = {
   open: "low",
 };
 
-export function voicingText(target: ArticulationTarget): string {
+function voicingText(target: ArticulationTarget): string {
   return target.voicing === "voiced"
     ? "Voiced: your vocal folds buzz. Touch your throat to feel it."
     : "Voiceless: only breath, no buzz in the throat.";

@@ -40,7 +40,7 @@ import {
   type RedeemFailure,
 } from "./logic";
 
-export const CODES = "friendCodes";
+const CODES = "friendCodes";
 const REDEMPTIONS = "redemptions";
 
 type Options = { now?: number; db?: Firestore };

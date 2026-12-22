@@ -6,10 +6,10 @@
 import { ACTIVITY_KINDS, isDayKey, type Activity, type ActivityKind } from "../platform/progress-model";
 import { isCefrLevel, isContentId } from "../platform/content-model";
 
-export const MAX_ACTIVITIES = 50;
+const MAX_ACTIVITIES = 50;
 export const MAX_CARDS_PER_PUSH = 2000;
-export const MAX_ATTEMPTS_PER_PUSH = 500;
-export const MAX_COACH_PER_PUSH = 20;
+const MAX_ATTEMPTS_PER_PUSH = 500;
+const MAX_COACH_PER_PUSH = 20;
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
 
@@ -20,7 +20,7 @@ function isKind(value: unknown): value is ActivityKind {
 }
 
 /** Ids from content, or a free-form key a client made up (an MCP card, a placement run). */
-export function isRefId(value: unknown): value is string {
+function isRefId(value: unknown): value is string {
   return typeof value === "string" && (isContentId(value) || /^[a-z0-9][a-z0-9._:-]{0,95}$/.test(value));
 }
 

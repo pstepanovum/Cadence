@@ -26,7 +26,7 @@ export interface AuthTarget {
   testBuild: boolean;
 }
 
-export function isDemoProject(projectId: string | null | undefined): boolean {
+function isDemoProject(projectId: string | null | undefined): boolean {
   return typeof projectId === "string" && projectId.trim().startsWith("demo-");
 }
 
@@ -41,7 +41,7 @@ export function authTarget(projectId: string | null | undefined, emulator: strin
 }
 
 /** Every one of these must be set for the app to offer Cadence Cloud (src/lib/config.ts). */
-export const CLOUD_VALUES = [
+const CLOUD_VALUES = [
   "EXPO_PUBLIC_API_URL",
   "EXPO_PUBLIC_FIREBASE_API_KEY",
   "EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN",

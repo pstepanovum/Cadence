@@ -14,7 +14,7 @@ export function isStripeKeyConfigured(env: Record<string, string | undefined> = 
 }
 
 /** The SDK's constructor, typed the same under every module resolution the repo uses. */
-export const StripeConstructor = StripeSDK as unknown as new (key: string, config: { apiVersion: string }) => StripeClient;
+const StripeConstructor = StripeSDK as unknown as new (key: string, config: { apiVersion: string }) => StripeClient;
 
 export function stripe(): StripeClient {
   if (!client) {

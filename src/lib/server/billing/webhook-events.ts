@@ -7,12 +7,12 @@
 // policy (30 days, longer than either provider retries).
 import { FieldValue, Timestamp, type Firestore, type Transaction } from "firebase-admin/firestore";
 
-export const WEBHOOK_EVENTS = "webhookEvents";
+const WEBHOOK_EVENTS = "webhookEvents";
 const KEEP_MS = 30 * 24 * 60 * 60 * 1000;
 
 export type WebhookSource = "stripe" | "revenuecat";
 
-export function eventRef(firestore: Firestore, source: WebhookSource, eventId: string) {
+function eventRef(firestore: Firestore, source: WebhookSource, eventId: string) {
   const safe = eventId.replace(/[^A-Za-z0-9_.-]/g, "-").slice(0, 200);
   return firestore.collection(WEBHOOK_EVENTS).doc(`${source}:${safe}`);
 }

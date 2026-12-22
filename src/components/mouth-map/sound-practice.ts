@@ -33,7 +33,7 @@ export const GOOD_SCORE = 80;
  * common (schwa = 1). Provisional estimates; the content pipeline replaces
  * them with our own count over the Tatoeba English sentences.
  */
-export const SOUND_FREQUENCY: Record<string, number> = {
+const SOUND_FREQUENCY: Record<string, number> = {
   "sound.ax": 1, "sound.n": 0.72, "sound.t": 0.7, "sound.ih": 0.66, "sound.s": 0.47, "sound.r": 0.45,
   "sound.d": 0.42, "sound.l": 0.42, "sound.dh": 0.36, "sound.iy": 0.34, "sound.k": 0.34, "sound.m": 0.32,
   "sound.z": 0.3, "sound.eh": 0.29, "sound.w": 0.26, "sound.ae": 0.26, "sound.p": 0.24, "sound.v": 0.23,

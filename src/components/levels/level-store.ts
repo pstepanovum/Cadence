@@ -42,7 +42,7 @@ let cachedRaw: string | null | undefined;
 let cachedPrefs: LevelPrefs = DEFAULT_LEVEL_PREFS;
 
 /** The settings in this browser; the defaults (B2) when nothing is stored. */
-export function readLevelPrefs(): LevelPrefs {
+function readLevelPrefs(): LevelPrefs {
   if (typeof window === "undefined") return DEFAULT_LEVEL_PREFS;
   const raw = read(LEVELS_KEY);
   if (raw === cachedRaw) return cachedPrefs;

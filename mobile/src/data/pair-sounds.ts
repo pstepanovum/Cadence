@@ -3,7 +3,7 @@
 // step and the mouth map's compare view.
 import { MINIMAL_PAIRS } from "./minimal-pairs.ts";
 
-export const PAIR_GROUP_SOUNDS: Record<string, readonly [string, string]> = {
+const PAIR_GROUP_SOUNDS: Record<string, readonly [string, string]> = {
   "r-l": ["sound.r", "sound.l"],
   "v-w": ["sound.v", "sound.w"],
   "th-voiceless": ["sound.th", "sound.s"],

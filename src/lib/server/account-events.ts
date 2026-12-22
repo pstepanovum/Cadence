@@ -50,7 +50,7 @@ export function deviceLabel(userAgent: string | null | undefined): string {
   return `${app} on ${os}`;
 }
 
-export function deviceHash(label: string, uid: string): string {
+function deviceHash(label: string, uid: string): string {
   return createHash("sha256").update(`${uid}|${label}`).digest("hex").slice(0, 24);
 }
 

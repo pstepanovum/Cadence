@@ -6,7 +6,7 @@
 
 export const ATTEMPT_TEXT_MAX_LENGTH = 200;
 /** Serialized size above which phoneme detail is dropped rather than stored. */
-export const PHONEME_DETAIL_MAX_BYTES = 32 * 1024;
+const PHONEME_DETAIL_MAX_BYTES = 32 * 1024;
 
 /** Scores are percentages; anything outside 0–100 is clamped to it. */
 export function clampScore(value: number): number {

@@ -2,18 +2,18 @@ import { headers } from 'next/headers'
 
 export type AppRuntime = 'desktop' | 'web'
 
-export const CADENCE_DESKTOP_UA_TOKEN = 'CadenceDesktop'
-export const DEFAULT_WEB_AI_ENGINE_URL = 'http://127.0.0.1:8000'
-export const DEFAULT_WEB_COACH_ENGINE_URL = 'http://127.0.0.1:8001'
-export const DEFAULT_DESKTOP_AI_ENGINE_URL = `http://127.0.0.1:${process.env.CADENCE_DESKTOP_AI_ENGINE_PORT ?? '8010'}`
-export const DEFAULT_DESKTOP_COACH_ENGINE_URL = `http://127.0.0.1:${process.env.CADENCE_DESKTOP_COACH_ENGINE_PORT ?? '8011'}`
+const CADENCE_DESKTOP_UA_TOKEN = 'CadenceDesktop'
+const DEFAULT_WEB_AI_ENGINE_URL = 'http://127.0.0.1:8000'
+const DEFAULT_WEB_COACH_ENGINE_URL = 'http://127.0.0.1:8001'
+const DEFAULT_DESKTOP_AI_ENGINE_URL = `http://127.0.0.1:${process.env.CADENCE_DESKTOP_AI_ENGINE_PORT ?? '8010'}`
+const DEFAULT_DESKTOP_COACH_ENGINE_URL = `http://127.0.0.1:${process.env.CADENCE_DESKTOP_COACH_ENGINE_PORT ?? '8011'}`
 
 export async function getRequestRuntime(): Promise<AppRuntime> {
   const userAgent = (await headers()).get('user-agent') ?? ''
   return getRuntimeFromUserAgent(userAgent)
 }
 
-export function getRuntimeFromUserAgent(
+function getRuntimeFromUserAgent(
   userAgent: string | null | undefined,
 ): AppRuntime {
   return (userAgent ?? '').includes(CADENCE_DESKTOP_UA_TOKEN)
@@ -25,7 +25,7 @@ export function getRequestRuntimeFromRequest(request: Request): AppRuntime {
   return getRuntimeFromUserAgent(request.headers.get('user-agent'))
 }
 
-export function getAiEngineUrl(runtime: AppRuntime): string {
+function getAiEngineUrl(runtime: AppRuntime): string {
   if (runtime === 'desktop') {
     return normalizeBaseUrl(
       process.env.CADENCE_DESKTOP_AI_ENGINE_URL,
@@ -36,7 +36,7 @@ export function getAiEngineUrl(runtime: AppRuntime): string {
   return normalizeBaseUrl(process.env.AI_ENGINE_URL, DEFAULT_WEB_AI_ENGINE_URL)
 }
 
-export function getCoachEngineUrl(runtime: AppRuntime): string {
+function getCoachEngineUrl(runtime: AppRuntime): string {
   if (runtime === 'desktop') {
     return normalizeBaseUrl(
       process.env.CADENCE_DESKTOP_COACH_ENGINE_URL,

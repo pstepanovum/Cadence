@@ -15,11 +15,11 @@ import { isPasswordAcceptable } from "../../../components/auth/password-rules";
 /** `app` on every appInvites document; the collection is shared in projects that hold several apps. */
 export const INVITE_APP = "cadence";
 export const INVITE_COLLECTION = "appInvites";
-export const INVITE_ORIGIN = "https://cadence.pstepanov.dev";
+const INVITE_ORIGIN = "https://cadence.pstepanov.dev";
 export const DAY_MS = 86_400_000;
 export const INVITE_TTL_MS = 14 * DAY_MS;
 
-export const INVITE_LIMITS = {
+const INVITE_LIMITS = {
   email: 254,
   name: 80,
   inviter: 40,
@@ -75,7 +75,7 @@ const CONTROL_RANGES: [number, number][] = [[0x00, 0x1f], [0x7f, 0x9f], [0x200b,
 const CONTROL = new RegExp(`[${CONTROL_RANGES.map(([from, to]) => `${String.fromCharCode(from)}-${String.fromCharCode(to)}`).join("")}]`, "g");
 
 /** Invisible and control characters out, whitespace collapsed. */
-export function cleanLine(value: string): string {
+function cleanLine(value: string): string {
   return value.replace(CONTROL, " ").replace(/\s+/g, " ").trim();
 }
 

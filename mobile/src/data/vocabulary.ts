@@ -27,7 +27,7 @@ export const VOCAB_LEVELS: { key: VocabLevel; label: string; blurb: string }[] =
   { key: "ideas", label: "Big ideas", blurb: "Words for opinions, arguments, and explaining why." },
 ];
 
-export function isVocabLevel(value: unknown): value is VocabLevel {
+function isVocabLevel(value: unknown): value is VocabLevel {
   return VOCAB_LEVELS.some((item) => item.key === value);
 }
 

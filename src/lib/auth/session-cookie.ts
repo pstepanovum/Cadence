@@ -9,7 +9,7 @@ export const SESSION_COOKIE = "__session";
 export const SESSION_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 14;
 
 /** An ID token older than this cannot start a session; the user signs in again. */
-export const RECENT_SIGN_IN_SECONDS = 5 * 60;
+const RECENT_SIGN_IN_SECONDS = 5 * 60;
 
 export function getSessionCookieOptions() {
   return {

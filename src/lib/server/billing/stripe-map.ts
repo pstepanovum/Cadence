@@ -12,7 +12,7 @@ export const PLUS_LOOKUP_KEYS = {
 
 export type PlusInterval = keyof typeof PLUS_LOOKUP_KEYS;
 
-export const PRODUCT_IDS: Record<string, string> = {
+const PRODUCT_IDS: Record<string, string> = {
   cadence_plus_monthly: "dev.pstepanov.cadence.plus.monthly",
   cadence_plus_yearly: "dev.pstepanov.cadence.plus.yearly",
 };
@@ -52,7 +52,7 @@ function firstItem(sub: StripeSubscriptionLike) {
   return sub.items?.data?.[0] ?? null;
 }
 
-export function lookupKeyOf(sub: StripeSubscriptionLike): string | null {
+function lookupKeyOf(sub: StripeSubscriptionLike): string | null {
   return firstItem(sub)?.price?.lookup_key ?? null;
 }
 
@@ -82,7 +82,7 @@ export function uidOf(sub: StripeSubscriptionLike): string | null {
 }
 
 /** Statuses that keep Plus on. past_due keeps it during Stripe's retries. */
-export const ACTIVE_STATUSES = new Set(["active", "trialing", "past_due"]);
+const ACTIVE_STATUSES = new Set(["active", "trialing", "past_due"]);
 
 export function periodEnd(sub: StripeSubscriptionLike): number | null {
   const end = firstItem(sub)?.current_period_end ?? sub.current_period_end ?? (sub.status === "trialing" ? sub.trial_end : null);

@@ -25,7 +25,7 @@ import { deliverPending, mailKey, queueMail } from "./email/queue";
 import { readSummary } from "./sync";
 
 /** Collections that are Plus detail, purged after a lapse. */
-export const DETAIL_COLLECTIONS = ["srs", "mastery", "attempts", "coachSessions", "devices", "advanced", "lessonAttempts", "lessonSessions", "conversationProgress", "moduleProgress"] as const;
+const DETAIL_COLLECTIONS = ["srs", "mastery", "attempts", "coachSessions", "devices", "advanced", "lessonAttempts", "lessonSessions", "conversationProgress", "moduleProgress"] as const;
 
 export { BADGE_STREAKS };
 

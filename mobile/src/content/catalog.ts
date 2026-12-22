@@ -40,9 +40,9 @@ export function isPracticeMode(value: unknown): value is PracticeMode {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(PRACTICE_MODES, value);
 }
 
-export const SET_SIZE: Record<PracticeMode, number> = { quiz: 10, matching: 4, builder: 8, sentences: 8, flashcards: 20 };
+const SET_SIZE: Record<PracticeMode, number> = { quiz: 10, matching: 4, builder: 8, sentences: 8, flashcards: 20 };
 
-export function exerciseIndex(pack: PackContent): Map<string, Exercise> {
+function exerciseIndex(pack: PackContent): Map<string, Exercise> {
   return new Map(pack.exercises.map((exercise) => [exercise.id, exercise]));
 }
 

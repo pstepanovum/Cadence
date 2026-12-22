@@ -19,7 +19,7 @@ import { cloudFetch } from "@/hooks/cloud-fetch";
 const COOLDOWN_MS = 60_000;
 const COOLDOWN_KEY = "cadence.reset-requested-at";
 
-export const RESET_SENT_MESSAGE =
+const RESET_SENT_MESSAGE =
   "If an account exists for that address, we sent a link to reset the password. It expires in an hour.";
 
 function cooldownLeft(): number {

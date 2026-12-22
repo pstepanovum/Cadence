@@ -23,7 +23,7 @@ import { readSummary } from "./sync";
 import type { ProgressSummary } from "../platform/progress-model";
 
 const DAY_MS = 86_400_000;
-export const EMAIL_LOG = "emailLog";
+const EMAIL_LOG = "emailLog";
 
 export interface LifecycleReport {
   scanned: number;
@@ -65,7 +65,7 @@ async function zoneOf(firestore: Firestore, doc: DocumentSnapshot): Promise<stri
 }
 
 /** Queues one step for one account, once. False when the log says it already went. */
-export async function queueLifecycleStep(firestore: Firestore, uid: string, step: LifecycleStep, props: Record<string, unknown>, now: number): Promise<{ queued: boolean; key: string }> {
+async function queueLifecycleStep(firestore: Firestore, uid: string, step: LifecycleStep, props: Record<string, unknown>, now: number): Promise<{ queued: boolean; key: string }> {
   const userRef = firestore.collection("users").doc(uid);
   const logRef = userRef.collection(EMAIL_LOG).doc(`lifecycle-${step.id}`);
   const key = mailKey("lifecycle", uid, step.id);

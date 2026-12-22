@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react'
 
 // Consumed by ModuleProgressFrame to know it's inside the top bar
 // and should render (instead of being suppressed as a page-level duplicate).
-export const TopBarContext = createContext(false)
+const TopBarContext = createContext(false)
 export const useInTopBar = () => useContext(TopBarContext)
 
 /**

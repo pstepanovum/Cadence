@@ -10,7 +10,7 @@ import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import type { CefrLevel, Exercise } from "../platform/content-model";
 
 /** Kinds a connected client can present and grade in text: no audio, no self-grading. */
-export const QUIZ_KINDS = new Set(["multiple_choice", "matching", "gap_fill", "sentence_building", "error_correction", "transformation"]);
+const QUIZ_KINDS = new Set(["multiple_choice", "matching", "gap_fill", "sentence_building", "error_correction", "transformation"]);
 export const QUIZ_TTL_MS = 2 * 60 * 60 * 1000;
 
 type Env = Record<string, string | undefined>;

@@ -15,12 +15,12 @@ import {
 import { emptyMastery, mergeMastery, recordDrillTake, recordPhonemes, recordReview, type SoundMasteryMap } from "../practice/sound-coach.ts";
 import { review, type CardState, type Grade } from "../games/srs.ts";
 
-export const LEARNING_SCHEMA = 1;
+const LEARNING_SCHEMA = 1;
 export const MAX_PENDING = 200;
 export const MAX_ATTEMPTS = 500;
 export const MAX_CUSTOM_CARDS = 500;
 /** The server accepts at most this many activities per summary sync. */
-export const SUMMARY_BATCH = 50;
+const SUMMARY_BATCH = 50;
 
 export interface CardRecord extends CardState {
   updatedAt: number;
@@ -82,9 +82,9 @@ export interface ActivityLog {
   badges: Record<string, number>;
 }
 
-export const ACTIVITY_DAYS_KEPT = 400;
+const ACTIVITY_DAYS_KEPT = 400;
 
-export function emptyActivity(): ActivityLog {
+function emptyActivity(): ActivityLog {
   return { days: {}, cardsReviewed: 0, perfectQuizzes: 0, conversations: 0, badges: {} };
 }
 

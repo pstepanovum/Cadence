@@ -22,7 +22,7 @@ import { isRecordingMeta, mergeMeta, MAX_SYNCED_META, type RecordingMeta } from 
 import { review, type CardState, type Grade } from "../platform/srs";
 import { db as defaultDb } from "./firebase";
 
-export const REVIEW_INBOX_CAP = 200;
+const REVIEW_INBOX_CAP = 200;
 const GRADES: Grade[] = ["again", "hard", "good", "easy"];
 const ITEM_ID = /^(phrase|slang)\.[a-z0-9][a-z0-9-]{0,88}$/;
 const STEP_ID = /^(fossil\.[a-z0-9-]{1,80}#[a-z]{1,3}\d{1,3}|own\.[a-z0-9]{1,16})$/;

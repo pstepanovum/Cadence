@@ -17,7 +17,7 @@ import { createHash, randomInt } from "node:crypto";
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
-export const CODE_PREFIX = "CADENCE";
+const CODE_PREFIX = "CADENCE";
 
 export const CODE_LIMITS = {
   minLength: 4,
@@ -30,7 +30,7 @@ export const CODE_LIMITS = {
 } as const;
 
 /** Letters and digits that cannot be mistaken for one another when read aloud or typed from a screenshot. */
-export const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 /** friendCodes/{codeId}. Times are epoch milliseconds. */
 export interface FriendCode {
@@ -185,7 +185,7 @@ export function parseCreateCodeInput(body: Record<string, unknown> | null, now: 
   return { label, code, durationDays, maxRedemptions, expiresAt };
 }
 
-export function isUsableDuration(days: unknown): days is number {
+function isUsableDuration(days: unknown): days is number {
   return isInteger(days) && days >= CODE_LIMITS.minDurationDays && days <= CODE_LIMITS.maxDurationDays;
 }
 
@@ -227,7 +227,7 @@ export interface CodeEmailed {
   at: number;
 }
 
-export const CODE_EMAIL_LIMITS = {
+const CODE_EMAIL_LIMITS = {
   /** How many sends a code remembers; the oldest drop off. */
   emailedToCap: 200,
   nameLength: 60,
@@ -295,7 +295,7 @@ export function parseCodeEmailInput(body: Record<string, unknown> | null): CodeE
 }
 
 /** A name fit for a greeting: invisible and markup characters dropped, spaces collapsed, at most 60 characters. */
-export function cleanName(value: unknown): string {
+function cleanName(value: unknown): string {
   if (typeof value !== "string") return "";
   return value
     .normalize("NFKC")

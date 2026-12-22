@@ -33,7 +33,7 @@ import { readAccount } from "./entitlement";
 import { deleteRedemptionsFor } from "./codes/store";
 import { SUPPORT_COLLECTION } from "./support";
 
-export const DELETION_STEPS = ["revenuecat", "stripe", "brevo", "firestore", "auth"] as const;
+const DELETION_STEPS = ["revenuecat", "stripe", "brevo", "firestore", "auth"] as const;
 export type DeletionStep = (typeof DELETION_STEPS)[number];
 
 function plain(value: unknown): unknown {

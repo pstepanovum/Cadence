@@ -13,8 +13,8 @@ export interface Mailbox {
   name?: string;
 }
 
-export const DEFAULT_FROM: Mailbox = { email: "hello@cadence.pstepanov.dev", name: "Cadence" };
-export const DEFAULT_REPLY_TO: Mailbox = { email: "support@cadence.pstepanov.dev", name: "Cadence support" };
+const DEFAULT_FROM: Mailbox = { email: "hello@cadence.pstepanov.dev", name: "Cadence" };
+const DEFAULT_REPLY_TO: Mailbox = { email: "support@cadence.pstepanov.dev", name: "Cadence support" };
 
 const ADDRESS = /^[^\s@<>"]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,}$/;
 
@@ -22,7 +22,7 @@ export function isEmailAddress(value: unknown): value is string {
   return typeof value === "string" && value.length <= 254 && ADDRESS.test(value);
 }
 
-export function parseMailbox(value: string | undefined, fallbackName?: string): Mailbox | undefined {
+function parseMailbox(value: string | undefined, fallbackName?: string): Mailbox | undefined {
   const text = value?.trim();
   if (!text) return undefined;
   const named = /^(.*?)\s*<([^<>]+)>$/.exec(text);

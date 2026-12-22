@@ -11,7 +11,7 @@ import { easeInOut, lerpParams, NEUTRAL_PARAMS, paramsAt, type Keyframe, type Vo
 
 export type MotionGoal = { params: VocalTractParams } | { trajectory: readonly Keyframe[] };
 
-export function goalStart(goal: MotionGoal): VocalTractParams {
+function goalStart(goal: MotionGoal): VocalTractParams {
   return "params" in goal ? goal.params : goal.trajectory[0].params;
 }
 

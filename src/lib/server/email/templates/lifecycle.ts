@@ -58,7 +58,7 @@ export interface LifecycleStartProps {
   unsubscribeUrl: string;
 }
 
-export const START_STEPS = [
+const START_STEPS = [
   { title: "Pick one sound", body: "Open the mouth map and choose a sound you find hard. It shows where your tongue, lips and jaw go, in American and British English." },
   { title: "Compare it with its neighbour", body: "Compare puts two sounds side by side, like ship and sheep, and shows the one movement that tells them apart." },
   { title: "Review a few flashcards", body: "Flashcards use spaced repetition, so a couple of minutes a day keeps new words from slipping away." },
@@ -103,7 +103,7 @@ export interface LifecycleHabitProps {
   unsubscribeUrl: string;
 }
 
-export function habitTips(): { icon: EmailIcon; text: string }[] {
+function habitTips(): { icon: EmailIcon; text: string }[] {
   return [
     { icon: "clock", text: "Practise at about the same time each day. Any day with practice in it counts towards your streak." },
     { icon: "flame", text: "Turn on reminders in the iPhone app's Settings: a daily reminder at the time you choose, and an evening streak check." },
@@ -154,7 +154,7 @@ export interface LifecyclePlusProps {
   unsubscribeUrl: string;
 }
 
-export const PLUS_BENEFITS: readonly { icon: EmailIcon; text: string }[] = [
+const PLUS_BENEFITS: readonly { icon: EmailIcon; text: string }[] = [
   { icon: "mic", text: "Pronunciation scoring down to the sound, on every recording" },
   { icon: "messages-square", text: "The AI coach for open conversation, with spoken grammar feedback" },
   { icon: "audio-lines", text: "Transcription and natural voices, wherever you practise" },
@@ -162,7 +162,7 @@ export const PLUS_BENEFITS: readonly { icon: EmailIcon; text: string }[] = [
   { icon: "layers", text: "Every sound and grammar point tracked over time" },
 ];
 
-export function plusTerms(): string {
+function plusTerms(): string {
   return `Plus renews automatically at the plan price until you cancel. The ${YEARLY_TRIAL_DAYS}-day free trial is for the yearly plan and first-time subscribers; cancel before it ends and you won't be charged (on iPhone, at least 24 hours before). Cancel any time: on the web from your account page, on iPhone in Settings, your name, Subscriptions. Prices in US dollars; the App Store shows your local price.`;
 }
 

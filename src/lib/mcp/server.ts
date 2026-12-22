@@ -13,7 +13,7 @@ import { LIMITS, hitAll, type RateLimitResult } from "../server/rate-limit";
 import { registerTeacherReadTools, registerTeacherWriteTools } from "./teacher-tools";
 import { registerReadTools, registerWriteTools } from "./tools";
 
-export const INSTRUCTIONS = `Cadence is an English learning app for advanced learners: pronunciation, grammar by CEFR level, quizzes, flashcards and conversation practice.
+const INSTRUCTIONS = `Cadence is an English learning app for advanced learners: pronunciation, grammar by CEFR level, quizzes, flashcards and conversation practice.
 Every tool acts on the account that approved this connection and no other.
 
 Start with get_progress_overview for anything about progress. Days are UTC days, YYYY-MM-DD.

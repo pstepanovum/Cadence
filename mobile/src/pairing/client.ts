@@ -69,7 +69,7 @@ export type ClaimResult =
   | { ok: false; failure: ConnectionFailure };
 
 /** How the computer's pairing screen will label this phone. */
-export function describeThisDevice(): { name: string; platform: string; model: string | null } {
+function describeThisDevice(): { name: string; platform: string; model: string | null } {
   const name = Device.deviceName?.trim();
   const model = Device.modelName ?? null;
 

@@ -13,10 +13,10 @@
 import { CEFR_LEVELS, isCefrLevel, type CefrLevel } from "../../platform/content-model";
 import { combineLevels, type PlacementEstimate } from "../../platform/placement";
 
-export const COACH_HISTORY_TURNS = 12;
+const COACH_HISTORY_TURNS = 12;
 export const COACH_MAX_OUTPUT_TOKENS = 250;
-export const COACH_TEXT_MAX = 600;
-export const LEARNER_TEXT_MAX = 1200;
+const COACH_TEXT_MAX = 600;
+const LEARNER_TEXT_MAX = 1200;
 
 export interface CoachScenario {
   id: string;

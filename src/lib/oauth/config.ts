@@ -10,10 +10,10 @@
 // from a scope.
 import { CANONICAL_ORIGIN } from "../server/env";
 
-export const SCOPE_READ = "cadence:read";
+const SCOPE_READ = "cadence:read";
 export const SCOPE_WRITE = "cadence:write";
 
-export const MCP_RESOURCE_PATH = "/api/mcp";
+const MCP_RESOURCE_PATH = "/api/mcp";
 export const MCP_RESOURCE_NAME = "Cadence";
 
 export const SUPPORTED_SCOPES = [SCOPE_READ, SCOPE_WRITE] as const;

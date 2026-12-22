@@ -11,7 +11,7 @@
 import type { AccountState } from "../entitlement";
 import { hasPlus } from "../../platform/engine-routing";
 
-export const USERS_LIMITS = { defaultLimit: 50, maxLimit: 100, queryLength: 100 } as const;
+const USERS_LIMITS = { defaultLimit: 50, maxLimit: 100, queryLength: 100 } as const;
 
 export type PlanFilter = "all" | "free" | "paid";
 export type Plan = "free" | "plus" | "trial" | "code" | "lifetime";
@@ -111,7 +111,7 @@ export function matchesQuery(row: { email: string | null; name: string | null },
 }
 
 /** A device document's platform as the dashboard names it; the desktop app and unknown ones are null. */
-export function toPlatform(value: unknown): Platform | null {
+function toPlatform(value: unknown): Platform | null {
   return value === "ios" || value === "android" || value === "web" ? value : null;
 }
 

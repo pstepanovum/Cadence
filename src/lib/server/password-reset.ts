@@ -66,7 +66,7 @@ function toResetUser(user: import("firebase-admin/auth").UserRecord): ResetUser 
 }
 
 /** Firebase Admin, as the reset needs it. */
-export function firebaseResetAuth(): ResetAuth {
+function firebaseResetAuth(): ResetAuth {
   const missing = (error: unknown) => /user-not-found/.test(String((error as { code?: unknown })?.code ?? ""));
   return {
     async getUserByEmail(email) {

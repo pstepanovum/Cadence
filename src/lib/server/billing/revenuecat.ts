@@ -44,7 +44,7 @@ function apiKey(env: Env = process.env) {
   return env.REVENUECAT_API_KEY?.trim() || "";
 }
 
-export const liveRevenueCatApi: RevenueCatApi = {
+const liveRevenueCatApi: RevenueCatApi = {
   async subscriberRecord(uid, now) {
     const key = apiKey();
     if (!key) return null;

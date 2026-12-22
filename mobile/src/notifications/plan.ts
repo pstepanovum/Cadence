@@ -4,15 +4,15 @@
 // changes, so a reminder for a day whose goal is already met is simply not in
 // the next plan. Pure, so it is unit tested (tests/notifications.test.ts).
 
-export const NOTIFICATION_PREFIX = "cadence-";
+const NOTIFICATION_PREFIX = "cadence-";
 /** iOS keeps at most 64 pending; a plan stays well under. */
-export const PLAN_BUDGET = 40;
-export const PLAN_DAYS = 7;
+const PLAN_BUDGET = 40;
+const PLAN_DAYS = 7;
 /** The evening check for a streak that has no practice yet today. */
 export const STREAK_CHECK_MINUTE = 20 * 60 + 30;
 /** The weekly summary: Sunday late morning. */
-export const WEEKLY_DAY = 0;
-export const WEEKLY_MINUTE = 11 * 60;
+const WEEKLY_DAY = 0;
+const WEEKLY_MINUTE = 11 * 60;
 
 export interface QuietHours {
   enabled: boolean;
@@ -67,7 +67,7 @@ export interface PlanInput {
   dueByDay: Readonly<Record<string, number>>;
 }
 
-export const NOTIFICATION_LINKS: Record<NotificationKind, string> = {
+const NOTIFICATION_LINKS: Record<NotificationKind, string> = {
   daily: "/",
   streak: "/",
   flashcards: "/practice/flashcards",

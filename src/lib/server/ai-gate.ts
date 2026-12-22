@@ -20,7 +20,7 @@ import { errorResponse } from "./http";
 import { identify } from "./identity";
 import { chargeUsage, isBreakerTripped, recordSpend, refundUsage } from "./quota";
 
-export const DAILY_LIMIT_MESSAGE = "Daily limit reached. Connect your own Cadence for unlimited practice.";
+const DAILY_LIMIT_MESSAGE = "Daily limit reached. Connect your own Cadence for unlimited practice.";
 
 const MESSAGES: Record<BlockReason, string> = {
   needs_sign_in: "Sign in to use Cadence's cloud AI, or connect your own Cadence server.",
@@ -32,7 +32,7 @@ const MESSAGES: Record<BlockReason, string> = {
 
 const STATUS: Record<BlockReason, number> = { needs_sign_in: 401, needs_plus: 402, daily_limit: 429, cloud_paused: 503, cloud_unavailable: 503 };
 
-export function blockedResponse(reason: BlockReason, offers: Offer[]): Response {
+function blockedResponse(reason: BlockReason, offers: Offer[]): Response {
   return errorResponse(STATUS[reason], reason, MESSAGES[reason], { offers });
 }
 

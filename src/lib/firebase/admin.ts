@@ -22,7 +22,7 @@ import { getFirestore } from "firebase-admin/firestore";
 
 const APP_NAME = "cadence-server";
 
-export function getFirebaseProjectId(): string | null {
+function getFirebaseProjectId(): string | null {
   return (
     process.env.FIREBASE_PROJECT_ID?.trim() ||
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() ||
@@ -40,7 +40,7 @@ export function isFirebaseServerConfigured() {
  * inlined at build time but no credentials, so without this check it offered
  * Cadence Cloud and every sign-in failed.
  */
-export function hasAdminCredentials() {
+function hasAdminCredentials() {
   const env = process.env;
   if (
     env.FIREBASE_SERVICE_ACCOUNT?.trim() ||

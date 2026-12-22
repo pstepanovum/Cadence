@@ -23,7 +23,7 @@ function secret(env: Env): string {
   return value;
 }
 
-export function confirmToken(email: string, env: Env = process.env): string {
+function confirmToken(email: string, env: Env = process.env): string {
   const payload = Buffer.from(email.toLowerCase()).toString("base64url");
   return `${payload}.${createHmac("sha256", secret(env)).update(`newsletter-confirm:${payload}`).digest("base64url")}`;
 }

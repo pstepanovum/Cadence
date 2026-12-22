@@ -11,7 +11,7 @@ const EXPOSED_HEADERS = ["WWW-Authenticate", "Mcp-Session-Id"].join(", ");
  * endpoint reads a Firebase ID token from the request body. A cross-site page
  * can send requests, but has nothing ambient to send them with.
  */
-export const CORS_HEADERS: Record<string, string> = {
+const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": ALLOWED_HEADERS,

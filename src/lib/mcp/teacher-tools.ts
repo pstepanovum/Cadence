@@ -30,14 +30,14 @@ import { getSummary, applyActivities } from "../server/sync";
 import { advancedLibrary, stepText, type AdvancedLibrary } from "./advanced-content";
 import type { ToolContext } from "./tools";
 
-export const TEACHER_PLUS_REQUIRED = "This needs Cadence Plus: the plateau track and recordings are kept in the cloud only with Plus. Without it they stay on the learner's devices.";
+const TEACHER_PLUS_REQUIRED = "This needs Cadence Plus: the plateau track and recordings are kept in the cloud only with Plus. Without it they stay on the learner's devices.";
 
 type ToolResult = { content: { type: "text"; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean };
 const ok = (summary: string, data: Record<string, unknown>): ToolResult => ({ content: [{ type: "text", text: `${summary}\n\n${JSON.stringify(data)}` }], structuredContent: data });
 const refuse = (message: string): ToolResult => ({ content: [{ type: "text", text: message }], isError: true });
 const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-export const DRILL_TTL_MS = 6 * 60 * 60 * 1000;
+const DRILL_TTL_MS = 6 * 60 * 60 * 1000;
 
 // Drill sessions: stateless, signed like quizzes but with their own prefix, so
 // one can never be passed where the other is expected.

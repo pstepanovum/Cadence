@@ -14,7 +14,7 @@ import { isAppCheckEnforced, type Env } from "./env";
 import { adminAppInstance } from "./firebase";
 import { errorResponse } from "./http";
 
-export const APP_CHECK_HEADER = "x-firebase-appcheck";
+const APP_CHECK_HEADER = "x-firebase-appcheck";
 
 export type AppCheckOutcome = { ok: true; appId: string | null } | { ok: false; response: Response };
 
