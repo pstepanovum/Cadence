@@ -8,7 +8,7 @@ const faqItems = [
   {
     question: "What does Cadence teach?",
     answer:
-      "Advanced English out loud: every sound with a mouth map, grammar from A1 to C2, sentence building, quizzes, flashcards with spaced repetition, and a speaking coach with real-life scenarios.",
+      "Advanced English out loud: every sound with a mouth map, grammar from A1 to C2, sentence building, quizzes, flashcards with spaced repetition, phrases and current slang for B2 and up, a plateau track for errors that stick, and a speaking coach with real-life scenarios.",
   },
   {
     question: "What is free?",

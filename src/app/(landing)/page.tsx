@@ -19,7 +19,7 @@ import { NEUTRAL_PARAMS, paramsAt } from "@/lib/platform/vocal-tract/index.ts";
 export const metadata: Metadata = {
   title: { absolute: "Cadence: advanced English, out loud" },
   description:
-    "Pronunciation with a mouth map for every sound, grammar from A1 to C2, sentence building, flashcards and a speaking coach. Open source and free to run yourself.",
+    "Pronunciation with a mouth map for every sound, grammar from A1 to C2, phrases and slang, flashcards and a speaking coach. Open source and free to run yourself.",
 };
 
 const FEATURES = [
@@ -30,6 +30,10 @@ const FEATURES = [
   { title: "Quizzes and matching", body: "Short rounds graded on your device, with an explanation after every answer.", href: "/practice/quiz" },
   { title: "Flashcards that come back", body: "Spaced repetition brings each word back just before you would forget it.", href: "/practice/flashcards" },
   { title: "A speaking coach", body: "Practise a job interview, a meeting, small talk, travel or a presentation, and get short pointers at the end.", href: "/coach" },
+  { title: "Phrases for real situations", body: "B2 to C2 phrases for meetings, calls, interviews and small talk, with drills and spaced review.", href: "/phrases" },
+  { title: "Slang people use now", body: "Current slang explained with examples, then checked in a quick quiz.", href: "/slang" },
+  { title: "Break a plateau", body: "A twelve-week track finds the errors that stick, drills them daily and re-tests them every week.", href: "/plateau" },
+  { title: "Hear yourself back", body: "Keep your takes on your device and play each one against the target.", href: "/recordings" },
   { title: "Works offline", body: "Lessons and exercises download once and work without a connection.", href: "/practice" },
 ];
 
